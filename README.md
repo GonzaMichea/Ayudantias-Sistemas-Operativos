@@ -16,7 +16,6 @@ Las guías de ayudantía están diseñadas como páginas web interactivas para q
 **[Ver Sitio Web de Ayudantías ](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/)**
 
 ---
-
 ## Cronograma de Ayudantías
 
 | N° | Tema Principal | Contenido Clave | Material Web |
@@ -25,7 +24,8 @@ Las guías de ayudantía están diseñadas como páginas web interactivas para q
 | **02** | **Scheduling y Tiempo** | Conceptos de Programa/Tarea/Proceso, Planificación de CPU, Interrupciones vs Excepciones, Temporizador (RTMAX), TICK y cálculo de Overhead. | [Ver Guía 2](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/ayudantia-02/) |
 | **03** | **Gestión de Memoria Lineal** | MMU, Direcciones Lógicas/Físicas, Particiones Fijas/Dinámicas, Fragmentación (Interna/Externa), Algoritmos (First, Best, Worst Fit), Compactación y Swapping. | [Ver Guía 3](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/ayudantia-03/) |
 | **04** | **Memoria Virtual y Reemplazo de Páginas** | Paginación, Tabla de Páginas, Page Fault, Algoritmos de Reemplazo (FIFO, LRU, NFU, LFU), Principio de Localidad, Working Set. | [Ver Guía 4](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/ayudantia-04/) |
-
-
+| **05** | **Interfaces y Procesos** | Kernel y hardware, Estados de un proceso y task_struct, Interrupciones vs Excepciones (sincrónicas/asincrónicas), Interrupt Masking, Salvar Contexto (SAVE_ALL), Conmutación (schedule, cr3), Modos USER/SYSTEM, TRAPs y System Calls. | [Ver Guía 5](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/ayudantia-05/) |
+| **06** | **Procesos UNIX/Linux** | Zona U y Estructura Task, Segmentos Compartidos (xcount), Grafo de Estados, fork() y Copy On Write, exec(), Terminación (exit, ZOMBIE, wait) y rol de Init. | [Ver Guía 6](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/ayudantia-06/) |
+| **Preguntas** | **Certamen 3** | | [Ver Guía 7](https://GonzaMichea.github.io/Ayudantias-Sistemas-Operativos/bonus/) |
 
 ---

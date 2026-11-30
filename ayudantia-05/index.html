@@ -1,727 +1,1105 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repaso SO - Certámenes 2 & 3</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --usm-navy: #002b5c;
-            --usm-burgundy: #8c1d40;
-            --usm-gold: #c9a34a;
-            --usm-ink: #0f1f33;
-            --usm-paper: #f6f7fb;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayudantía SO · Interfaces y Procesos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --navy:#002b5c; --burg:#8c1d40; --gold:#c9a34a; --ink:#0f1f33; --paper:#f6f7fb; }
+    *,*::before,*::after { box-sizing:border-box; }
+    body { font-family:'Montserrat',sans-serif; background-color:var(--paper); color:#1e293b;
+      background-image: radial-gradient(circle at 8% 12%, rgba(201,163,74,.18) 0%, transparent 28%),
+                        radial-gradient(circle at 92% 84%, rgba(140,29,64,.12) 0%, transparent 32%);
+      background-attachment: fixed; min-height:100vh; }
+    h1,h2,h3,h4 { font-family:'Sora',sans-serif; letter-spacing:-.02em; }
+    code, .mono, .codebox { font-family:'JetBrains Mono',monospace; }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--usm-paper);
-            background-image:
-                radial-gradient(circle at 8% 12%, rgba(201, 163, 74, 0.22) 0%, transparent 28%),
-                radial-gradient(circle at 92% 84%, rgba(140, 29, 64, 0.15) 0%, transparent 32%),
-                linear-gradient(135deg, #f8fafc 0%, #edf2fb 55%, #f8fafc 100%);
-            min-height: 100vh;
-        }
+    .topbar { background:linear-gradient(90deg,rgba(0,43,92,.96),rgba(140,29,64,.93)); box-shadow:0 10px 30px rgba(15,31,51,.25); border-bottom:2px solid rgba(201,163,74,.65); }
+    .nav-link { color:#f1f5f9; padding:.38rem .7rem; border-radius:9999px; transition:all .22s; border:1px solid transparent; font-size:.78rem; font-weight:600; white-space:nowrap; text-decoration:none; }
+    .nav-link:hover, .nav-link.active { background:rgba(255,255,255,.13); border-color:rgba(201,163,74,.6); }
+    #mobile-menu { background:linear-gradient(90deg,rgba(0,43,92,.99),rgba(140,29,64,.97)); }
+    #mobile-menu a { display:block; color:#f1f5f9; padding:.7rem 1.5rem; font-size:.9rem; font-weight:600; border-bottom:1px solid rgba(255,255,255,.07); text-decoration:none; }
 
-        h1, h2, h3, h4, h5 { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
+    .hero-title { font-size:clamp(2.2rem,5vw,3.8rem); background:linear-gradient(135deg,var(--navy),var(--burg)); -webkit-background-clip:text; background-clip:text; color:transparent; line-height:1.1; }
+    .kicker { font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--burg); }
+    .sec-title { border-bottom:3px solid rgba(0,43,92,.22); color:var(--ink); padding-bottom:.9rem; }
+    .card { background:rgba(255,255,255,.94); border:1px solid rgba(0,43,92,.09); border-radius:1.25rem; box-shadow:0 12px 28px rgba(15,31,51,.07); }
+    .card-h { font-size:1.35rem; font-weight:700; color:var(--navy); display:flex; align-items:center; gap:.75rem; border-bottom:2px solid #f1f5f9; padding-bottom:.9rem; margin-bottom:1.4rem; }
+    .num { display:inline-flex; align-items:center; justify-content:center; min-width:40px; height:36px; padding:0 .4rem; border-radius:10px; background:linear-gradient(135deg,var(--gold),#e6c877); color:var(--ink); font-size:.85rem; font-weight:800; font-family:'Montserrat',sans-serif; flex-shrink:0; }
+    .tag { display:inline-flex; align-items:center; border-radius:999px; padding:.15rem .6rem; font-size:.68rem; font-weight:700; }
 
-        .topbar {
-            background: linear-gradient(90deg, rgba(0, 43, 92, 0.95), rgba(140, 29, 64, 0.92));
-            box-shadow: 0 10px 30px rgba(15, 31, 51, 0.25);
-            border-bottom: 2px solid rgba(201, 163, 74, 0.65);
-            backdrop-filter: blur(10px);
-        }
+    .box { border-radius:0 .6rem .6rem 0; padding:.8rem 1rem; font-size:.8rem; line-height:1.55; }
+    .box h5 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:.78rem; margin-bottom:.3rem; }
+    .def  { background:linear-gradient(135deg,#fffbeb,#fef3c7); border-left:4px solid var(--gold); } .def h5 { color:#92400e; }
+    .key  { background:linear-gradient(135deg,#eff6ff,#dbeafe); border-left:4px solid #3b82f6; } .key h5 { color:#1e40af; }
+    .warn { background:linear-gradient(135deg,#fff1f2,#ffe4e6); border-left:4px solid #f43f5e; } .warn h5 { color:#be123c; }
+    .ok   { background:linear-gradient(135deg,#f0fdf4,#dcfce7); border-left:4px solid #22c55e; } .ok h5 { color:#166534; }
 
-        .hero-title {
-            font-size: clamp(2rem, 5vw, 3.8rem);
-            background: linear-gradient(135deg, var(--usm-navy), var(--usm-burgundy));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
+    .codebox { background:#1e293b; color:#e2e8f0; border-radius:.6rem; padding:1rem 1.25rem; font-size:.74rem; line-height:1.75; overflow-x:auto; white-space:pre; }
+    .ck{color:#7dd3fc}.ct{color:#a5b4fc}.cc{color:#6ee7b7;font-style:italic}.cs{color:#fcd34d}.cf{color:#f9a8d4}
 
-        .section-title {
-            border-bottom-width: 3px;
-            color: var(--usm-ink);
-            border-color: rgba(0, 43, 92, 0.28);
-        }
+    .tbl { width:100%; font-size:.8rem; border-collapse:collapse; }
+    .tbl th { background:#1e293b; color:#fff; text-align:left; padding:.6rem .8rem; font-size:.72rem; font-weight:700; }
+    .tbl td { padding:.55rem .8rem; border-bottom:1px solid #f1f5f9; color:#334155; vertical-align:top; }
+    .tbl tr:nth-child(even) td { background:#f8fafc; }
+    .tbl-wrap { overflow-x:auto; border:1px solid #e2e8f0; border-radius:.8rem; background:#fff; }
 
-        .text-usm-navy     { color: var(--usm-navy); }
-        .text-usm-burgundy { color: var(--usm-burgundy); }
-        .text-usm-gold     { color: var(--usm-gold); }
-        .bg-usm-navy       { background-color: var(--usm-navy); }
-        .bg-usm-burgundy   { background-color: var(--usm-burgundy); }
-        .bg-usm-gold       { background-color: var(--usm-gold); }
-        .border-usm-navy   { border-color: var(--usm-navy); }
-        .border-usm-burgundy { border-color: var(--usm-burgundy); }
-        .border-usm-gold   { border-color: var(--usm-gold); }
-        .hover\:bg-usm-navy-dark:hover { background-color: #001a3b; }
+    .diagram { width:100%; overflow-x:auto; background:linear-gradient(135deg,#f8fafc,#eef4ff); border:1px solid rgba(0,43,92,.1); border-radius:1rem; padding:1rem; }
+    .diagram svg { display:block; margin:0 auto; }
 
-        .card {
-            background: rgba(255,255,255,0.9);
-            border: 1px solid rgba(0,43,92,0.09);
-            box-shadow: 0 16px 30px rgba(15,31,51,0.08);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 22px 36px rgba(15,31,51,0.14);
-        }
+    .btn { background:var(--navy); color:#fff; border:none; border-radius:10px; padding:.5rem 1.1rem; font-size:.8rem; font-weight:700; cursor:pointer; transition:background .18s, transform .1s; }
+    .btn:hover { background:#001a3a; } .btn:active { transform:translateY(1px); }
+    .btn.sec { background:#e2e8f0; color:#334155; } .btn.sec:hover { background:#cbd5e1; }
+    .btn.ghost { background:#fff; color:var(--navy); border:1.5px solid rgba(0,43,92,.25); }
+    .btn.ghost:hover { background:#eff6ff; }
+    .btn.burg { background:var(--burg); } .btn.burg:hover { background:#6b1531; }
+    .btn:disabled { opacity:.35; cursor:not-allowed; }
+    .ev-btn { font-size:.74rem; font-weight:700; padding:.4rem .8rem; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; cursor:pointer; transition:all .15s; }
+    .ev-btn:hover { border-color:var(--navy); color:var(--navy); background:#eff6ff; }
+    select.inp, input.inp { padding:.45rem .7rem; border:1.5px solid #cbd5e1; border-radius:8px; font-size:.82rem; background:#f8fafc; }
 
-        .accordion-icon { transition: transform 0.3s ease; }
+    .acc-btn { width:100%; text-align:left; padding:1rem 1.3rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; background:#f8fafc; transition:background .18s; }
+    .acc-btn:hover { background:#f1f5f9; }
+    .acc-icon { transition:transform .3s; flex-shrink:0; }
+    .acc-btn[aria-expanded="true"] .acc-icon { transform:rotate(180deg); }
+    .acc-body { padding:1.1rem 1.3rem; font-size:.85rem; line-height:1.65; color:#475569; border-top:1px solid #f1f5f9; background:#fff; }
 
-        .animate-fadeIn { animation: fadeIn 0.4s ease-in-out; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
+    .quiz-opt { display:block; width:100%; text-align:left; padding:.6rem .9rem; border:1.5px solid #e2e8f0; border-radius:.7rem; font-size:.83rem; background:#fff; cursor:pointer; transition:all .15s; }
+    .quiz-opt:hover:not(:disabled) { border-color:var(--navy); background:#f8fafc; }
+    .quiz-opt.right { border-color:#16a34a; background:#f0fdf4; color:#14532d; font-weight:600; }
+    .quiz-opt.wrong { border-color:#e11d48; background:#fff1f2; color:#881337; }
+    .quiz-opt:disabled { cursor:default; }
 
-        .score-badge {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 4px 14px; border-radius: 9999px;
-            font-size: 0.75rem; font-weight: 700;
-        }
+    .cls-item { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.55rem .75rem; border:1px solid #e2e8f0; border-radius:.7rem; background:#fff; font-size:.8rem; }
+    .cls-item .lbl { flex:1 1 220px; font-weight:600; color:#334155; }
+    .cls-opt { font-size:.68rem; font-weight:700; padding:.25rem .55rem; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; cursor:pointer; }
+    .cls-opt:hover:not(:disabled) { border-color:var(--navy); }
+    .cls-opt.right { background:#16a34a; border-color:#16a34a; color:#fff; }
+    .cls-opt.wrong { background:#fecdd3; border-color:#e11d48; color:#881337; }
 
-        /* progress bar */
-        #progress-bar { transition: width 0.5s ease; }
+    .irq-line { display:grid; grid-template-columns: 1fr auto auto; gap:.6rem; align-items:center; padding:.55rem .75rem; border-radius:.7rem; border:1px solid #e2e8f0; background:#fff; font-size:.8rem; }
+    .log { background:#0f1f33; color:#cbd5e1; border-radius:.7rem; padding:.8rem 1rem; font-family:'JetBrains Mono',monospace; font-size:.72rem; line-height:1.7; height:230px; overflow-y:auto; }
+    .log .u{color:#7dd3fc}.log .s{color:#fcd34d}.log .p{color:#f9a8d4}.log .g{color:#6ee7b7}.log .d{color:#64748b}
 
-        /* table style */
-        .page-table th { background: #002b5c; color: white; padding: 6px 10px; font-size:0.75rem; }
-        .page-table td { padding: 6px 10px; font-size:0.78rem; border: 1px solid #e2e8f0; }
-        .page-table tr:nth-child(even) td { background:#f8fafc; }
+    .agenda-row { display:grid; grid-template-columns: 82px 1fr; gap:1rem; }
+    .agenda-time { font-family:'JetBrains Mono',monospace; font-size:.74rem; font-weight:600; color:var(--burg); padding-top:.1rem; }
 
-        /* fifo/lru sim table */
-        .sim-table th, .sim-table td { padding:4px 8px; font-size:0.72rem; border:1px solid #cbd5e1; text-align:center; }
-        .sim-table th { background:#1e3a5f; color:white; }
-        .sim-table .fault { background:#fee2e2; color:#991b1b; font-weight:700; }
-        .sim-table .hit   { background:#dcfce7; color:#166534; }
-        .sim-table .frame { background:#f1f5f9; font-family:monospace; }
-
-        /* nav link */
-        .nav-link { color:#f1f5f9; padding:0.4rem 0.8rem; border-radius:9999px; transition:all 0.25s ease; border:1px solid transparent; font-size:0.85rem; }
-        .nav-link:hover { background:rgba(255,255,255,0.12); border-color:rgba(201,163,74,0.55); }
-
-        /* category pill */
-        .cat-pill { display:inline-block; font-size:0.7rem; font-weight:700; border-radius:9999px; padding:2px 10px; margin-bottom:8px; }
-    </style>
+    .fl-node rect { transition: fill .25s, stroke .25s; }
+    .fl-edge { transition: stroke .25s; }
+    .animate-in { animation:fadeUp .35s ease-out both; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    #progress { position:fixed; top:0; left:0; height:3px; background:var(--gold); z-index:100; width:0; }
+    #back-top { position:fixed; bottom:1.6rem; right:1.6rem; width:44px; height:44px; background:var(--navy); color:#fff; border:none; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .3s; box-shadow:0 4px 16px rgba(0,43,92,.35); z-index:200; }
+    #back-top.visible { opacity:1; pointer-events:auto; }
+    .text-navy{color:var(--navy)} .text-burg{color:var(--burg)}
+    @media print { .topbar,#back-top,#progress,.no-print{display:none!important} .reveal{display:block!important} .card{box-shadow:none;break-inside:avoid} body{background:#fff} }
+  </style>
 </head>
-<body class="text-slate-800">
+<body>
+<div id="progress"></div>
 
-<!-- ===== TOPBAR ===== -->
 <header class="topbar sticky top-0 z-50">
-    <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
-        <h1 class="text-xl font-extrabold text-white" style="font-family:'Sora',sans-serif;">Ayudantía SO</h1>
-        <div class="space-x-1 sm:space-x-2 hidden sm:flex">
-            <a href="#seccion-memoria-lineal" class="nav-link font-medium">Memoria Lineal</a>
-            <a href="#seccion-virtual" class="nav-link font-medium">Memoria Virtual</a>
-            <a href="#seccion-tiempo" class="nav-link font-medium">Tiempo</a>
-            <a href="#seccion-reemplazo" class="nav-link font-medium">Reemplazo</a>
-        </div>
-    </nav>
+  <nav class="mx-auto px-4 sm:px-6 py-3 flex justify-between items-center max-w-6xl">
+    <a href="#inicio" class="flex items-center gap-2 no-underline">
+      <span class="text-lg font-extrabold text-white" style="font-family:'Sora',sans-serif;">Ayudantía SO</span>
+      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:rgba(201,163,74,.9);color:#0f1f33;">INTERFACES Y PROCESOS</span>
+    </a>
+    <div class="hidden lg:flex gap-0.5">
+      <a href="#s-kernel" class="nav-link">Kernel</a>
+      <a href="#s-procesos" class="nav-link">Procesos</a>
+      <a href="#s-hw" class="nav-link">Interrupciones</a>
+      <a href="#s-mask" class="nav-link">Masking</a>
+      <a href="#s-switch" class="nav-link">Conmutación</a>
+      <a href="#s-modos" class="nav-link">Modos y TRAPs</a>
+      <a href="#s-syscall" class="nav-link">Syscalls</a>
+      <a href="#s-practica" class="nav-link">Práctica</a>
+      <a href="#s-certamen" class="nav-link">Certamen</a>
+    </div>
+    <button id="hamburger" class="lg:hidden flex flex-col gap-1.5 p-2 rounded-lg hover:bg-white/10" aria-label="Menú">
+      <span class="block w-5 h-0.5 bg-white rounded"></span><span class="block w-5 h-0.5 bg-white rounded"></span><span class="block w-5 h-0.5 bg-white rounded"></span>
+    </button>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden">
+    <a href="#s-kernel">Kernel</a><a href="#s-procesos">Procesos</a><a href="#s-hw">Interrupciones</a><a href="#s-mask">Masking</a>
+    <a href="#s-switch">Conmutación</a><a href="#s-modos">Modos y TRAPs</a><a href="#s-syscall">Syscalls</a><a href="#s-practica">Práctica</a><a href="#s-certamen">Certamen</a>
+  </div>
 </header>
 
-<main class="container mx-auto px-4 sm:px-6 py-12 max-w-5xl">
+<button id="back-top" aria-label="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
 
-    <!-- HERO -->
-    <section class="text-center mb-14">
-        <h2 class="hero-title font-bold mb-4">Repaso para Certámenes</h2>
-        <p class="text-slate-600 font-medium max-w-2xl mx-auto mb-6">
-            Preguntas de repaso.
-        </p>
-    </section>
+<main class="mx-auto px-4 sm:px-6 py-12 max-w-6xl">
 
-    <!-- ============================================================ -->
-    <!-- BLOQUE 1: MEMORIA LINEAL                                     -->
-    <!-- ============================================================ -->
-    <section id="seccion-memoria-lineal" class="mb-16">
-        <h3 class="section-title text-2xl font-bold mb-8 pb-3">Bloque 1 — Gestión de Memoria Lineal</h3>
-        <div class="space-y-5">
+  <!-- HERO -->
+  <section id="inicio" class="text-center mb-14">
+    <p class="kicker mb-3">INF-246 Sistemas Operativos · UTFSM</p>
+    <h1 class="hero-title font-bold mb-4">Interfaces y Procesos</h1>
+    <p class="text-slate-500 font-medium max-w-2xl mx-auto text-sm">Qué es un proceso y cómo cambia de estado, y cómo el kernel conversa con el hardware: interrupciones, excepciones, masking, conmutación de contexto, modos de ejecución, TRAPs y system calls.</p>
+  </section>
 
-            <!-- P1 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q1',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-blue-100 text-blue-800">MMU</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P1 — ¿Cuál es el rol de la MMU en la gestión de memoria?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q1" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">La <strong>MMU (Memory Management Unit)</strong> es un componente de <strong>hardware</strong> cuya responsabilidad principal es <strong>traducir en tiempo de ejecución las direcciones lógicas (virtuales) generadas por la CPU a direcciones físicas</strong> reales de la RAM.</p>
-                    <div class="grid sm:grid-cols-2 gap-4 mt-3">
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-usm-navy mb-1">Dirección Lógica (Virtual)</p>
-                            <p class="text-slate-600 text-xs">La que genera el programa. El proceso "cree" que tiene toda la memoria para él (ej. siempre empieza en 0x0000).</p>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-usm-navy mb-1">Dirección Física</p>
-                            <p class="text-slate-600 text-xs">La ubicación real en los chips de RAM. La MMU convierte transparentemente una en la otra durante cada acceso a memoria.</p>
-                        </div>
-                    </div>
-                    <div class="mt-4 border-l-4 border-usm-gold pl-4 bg-amber-50 py-2 rounded-r-lg">
-                        <p class="font-bold text-slate-800 text-xs mb-1">Clave del examen:</p>
-                        <p class="text-xs text-slate-700">La MMU es gestionada íntegramente por el SO, <strong>no por el programador</strong>. A diferencia de los antiguos <em>overlays</em>, la traducción es completamente transparente para la aplicación.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P2 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q2',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-red-100 text-red-800">Fragmentación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P2 — Define fragmentación interna y fragmentación externa. ¿Qué tipo de partición genera cada una?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q2" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <div class="grid sm:grid-cols-2 gap-5">
-                        <div class="bg-red-50 border-l-4 border-red-400 rounded-r-lg p-4">
-                            <p class="font-bold text-red-700 mb-2">Fragmentación Interna</p>
-                            <p class="text-xs text-slate-700 mb-3">Ocurre en <strong>particiones fijas</strong>. El bloque asignado es más grande que el proceso: el espacio sobrante <em>dentro</em> del bloque se pierde (nadie más puede usarlo).</p>
-                            <div class="h-7 w-full border border-slate-300 rounded flex overflow-hidden text-xs font-bold text-white text-center">
-                                <div class="bg-blue-600 w-1/2 flex items-center justify-center">Proceso 50 KB</div>
-                                <div class="w-1/2 flex items-center justify-center bg-red-200 text-red-900" style="background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.5),rgba(255,255,255,0.5)8px,transparent 8px,transparent 16px)">Desperdicio 50 KB</div>
-                            </div>
-                            <p class="text-xs text-center text-slate-400 mt-1">Bloque fijo de 100 KB</p>
-                        </div>
-                        <div class="bg-orange-50 border-l-4 border-orange-400 rounded-r-lg p-4">
-                            <p class="font-bold text-orange-700 mb-2">Fragmentación Externa</p>
-                            <p class="text-xs text-slate-700 mb-3">Ocurre en <strong>particiones dinámicas</strong>. La memoria total libre es suficiente, pero está dispersa en múltiples huecos no contiguos, impidiendo cargar un proceso grande.</p>
-                            <div class="h-7 w-full border border-slate-300 rounded flex overflow-hidden text-xs font-bold text-center">
-                                <div class="bg-blue-700 w-1/3 flex items-center justify-center text-white">P1 30K</div>
-                                <div class="w-1/6 flex items-center justify-center bg-slate-200 text-slate-600" style="background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.5),rgba(255,255,255,0.5)8px,transparent 8px,transparent 16px)">15K</div>
-                                <div class="bg-red-700 w-1/3 flex items-center justify-center text-white">P2 30K</div>
-                                <div class="w-1/6 flex items-center justify-center bg-slate-200 text-slate-600" style="background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.5),rgba(255,255,255,0.5)8px,transparent 8px,transparent 16px)">15K</div>
-                            </div>
-                            <p class="text-xs text-center text-slate-400 mt-1">Total libre: 30 KB — ¡Proceso de 20 KB no cabe!</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P3 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q3',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-red-100 text-red-800">Fragmentación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P3 — ¿Por qué las particiones estáticas de diferente tamaño son ineficientes?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q3" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">Porque generan <strong>fragmentación interna masiva y estática</strong>: si un proceso de 5 KB cae en la única partición grande disponible de 512 KB, se desperdician 507 KB que quedan bloqueados e inutilizables. Además:</p>
-                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
-                        <li>El número de particiones limita el grado de multiprogramación (<em>no más procesos activos que particiones</em>).</li>
-                        <li>Si llega un proceso mayor que la partición más grande disponible, <strong>nunca podrá ejecutarse</strong>, sin importar cuánta memoria libre haya en el sistema.</li>
-                        <li>La partición no se ajusta al tamaño real del proceso: el espacio sobrante no se puede reasignar.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- P4 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q4',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-blue-100 text-blue-800">MMU</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P4 — ¿Por qué le interesa al SO mantener la mayor cantidad de memoria libre posible?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q4" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">Tener más memoria libre le permite al SO:</p>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
-                        <li><strong>Aumentar el grado de multiprogramación:</strong> cargar más procesos simultáneamente  mayor uso de la CPU.</li>
-                        <li><strong>Evitar el Swapping:</strong> si hay RAM suficiente, no es necesario expulsar procesos al disco (operación muy lenta).</li>
-                        <li><strong>Reducir los Page Faults (en paginación virtual):</strong> más frames disponibles significa que más páginas pueden residir en RAM.</li>
-                        <li><strong>Respuesta más rápida:</strong> un proceso nuevo puede cargarse inmediatamente sin esperar a que otro sea desalojado.</li>
-                    </ul>
-                    <div class="mt-3 border-l-4 border-usm-gold pl-3 py-1 bg-amber-50 rounded-r text-xs text-slate-700">
-                        En resumen, más memoria libre  menos swapping  más rendimiento general del sistema.
-                    </div>
-                </div>
-            </div>
-
-            <!-- P5 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q5',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-purple-100 text-purple-800">Algoritmos</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P5 — Explica First Fit, Best Fit y Worst Fit. ¿Cuál conserva mejor los bloques grandes?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q5" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <div class="space-y-4">
-                        <div class="border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-usm-navy mb-1">First Fit (Primer Ajuste)</p>
-                            <p class="text-xs text-slate-600">Recorre la lista desde el principio y asigna el <em>primer</em> hueco que sea suficiente. Es rápido, pero tiende a fragmentar el inicio de la memoria y deja bloques grandes intactos al final.</p>
-                        </div>
-                        <div class="border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-usm-navy mb-1">Best Fit (Mejor Ajuste)</p>
-                            <p class="text-xs text-slate-600">Busca en <em>toda</em> la lista el hueco más pequeño que sea suficiente. <strong>Conserva los bloques grandes</strong>, pero genera muchas "astillas" minúsculas e inútiles. Más lento por requerir búsqueda completa.</p>
-                        </div>
-                        <div class="border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-usm-navy mb-1">Worst Fit (Peor Ajuste)</p>
-                            <p class="text-xs text-slate-600">Siempre elige el hueco <em>más grande</em> disponible, con la idea de que el resto siga siendo útil. Paradójicamente, agota rápido los bloques grandes e impide cargar procesos pesados.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P6 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q6',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-orange-100 text-orange-800">Swapping</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P6 — ¿Por qué el Swapping tiene un impacto tan negativo en el rendimiento en memoria lineal? ¿Cómo lo mejora la paginación?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q6" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="font-bold text-usm-burgundy mb-2">Problema en memoria lineal:</p>
-                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700 mb-4">
-                        <li>Al hacer swap, se mueve <strong>el proceso completo</strong> desde/hacia el disco. Si el proceso pesa 512 MB  hay que transferir 512 MB por el bus lento del disco.</li>
-                        <li>El disco es ~100,000× más lento que la RAM  el tiempo de swap domina el tiempo total.</li>
-                        <li>Al volver, el proceso puede no caber en su posición original  necesita relocalización dinámica.</li>
-                    </ul>
-                    <p class="font-bold text-green-700 mb-2">Mejora con paginación virtual:</p>
-                    <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
-                        <li>En lugar de mover el proceso completo, solo se intercambian las <strong>páginas individuales</strong> que realmente se necesitan.</li>
-                        <li>Si una página es de 4 KB en vez de 512 MB  el costo de I/O se reduce drásticamente.</li>
-                        <li>El SO puede usar el principio de <strong>localidad de referencia</strong>: solo carga las páginas que se están usando activamente.</li>
-                    </ul>
-                </div>
-            </div>
-
+  <!-- ═══════════ 1 KERNEL ═══════════ -->
+  <section id="s-kernel" class="mb-20">
+    <p class="kicker mb-1">Sección 1</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Sistema de computación y kernel</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">1.0</span> ¿Qué debe hacer un sistema operativo?</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-5">Controlar la ejecución correcta de <strong>múltiples tareas</strong> y el funcionamiento del hardware: asignar memoria, crear, inicializar y terminar tareas, vigilar instrucciones y accesos a memoria, gestionar recursos físicos y lógicos, controlar periféricos. Y, sobre todo, <strong>reaccionar a eventos</strong>: system calls, fallas de tareas, interrupciones y excepciones.</p>
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 text-xs">
+          <div class="bg-blue-50 rounded-xl p-4 border border-blue-100"><p class="font-bold text-blue-800 mb-1 text-sm">Corto plazo</p><p class="text-slate-600">Reacción a eventos, inicialización de tareas, protección. Microsegundos.</p></div>
+          <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-100"><p class="font-bold text-indigo-800 mb-1 text-sm">Mediano plazo</p><p class="text-slate-600">Memoria y discos, intercambios (swap), reducir el <em>idle wait</em> del procesador, scheduling, concurrencia por recursos.</p></div>
+          <div class="bg-purple-50 rounded-xl p-4 border border-purple-100"><p class="font-bold text-purple-800 mb-1 text-sm">Largo plazo</p><p class="text-slate-600">Gestión global: creación e inicialización de tareas, asignación y distribución de recursos.</p></div>
         </div>
-    </section>
-
-    <!-- ============================================================ -->
-    <!-- BLOQUE 2: MEMORIA VIRTUAL Y PAGINADA                        -->
-    <!-- ============================================================ -->
-    <section id="seccion-virtual" class="mb-16">
-        <h3 class="section-title text-2xl font-bold mb-8 pb-3">Bloque 2 — Memoria Virtual, Paginación y Segmentación</h3>
-        <div class="space-y-5">
-
-            <!-- P7 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q7',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-indigo-100 text-indigo-800">Paginación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P7 — ¿Qué es un Page Fault? ¿Qué hace el SO cuando ocurre?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q7" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">Un <strong>Page Fault (Fallo de Página)</strong> ocurre cuando la CPU intenta acceder a una <strong>página virtual cuyo bit V (Valid) = 0</strong> en la tabla de páginas, es decir, la página no está cargada en ningún frame de la RAM física.</p>
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs space-y-2">
-                        <p class="font-bold text-usm-navy">Secuencia de manejo del Page Fault:</p>
-                        <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
-                            <li>La MMU genera una excepción (trap)  la CPU salta al handler del SO.</li>
-                            <li>El SO localiza la página en el disco (swap file o archivo ejecutable).</li>
-                            <li>Si hay frame libre  carga la página directamente. Si no  ejecuta un <strong>algoritmo de reemplazo</strong> para elegir una página víctima.</li>
-                            <li>Si la víctima está sucia (bit D=1)  se escribe al disco antes de liberarla.</li>
-                            <li>Se carga la nueva página, se actualiza la tabla de páginas (V=1, número de frame).</li>
-                            <li>Se reinicia la instrucción que provocó el fallo.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P8 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q8',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-indigo-100 text-indigo-800">Paginación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P8 — Explica el rol de los bits V, U y D en una tabla de páginas.</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q8" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <div class="overflow-x-auto mb-4">
-                        <table class="page-table w-full border-collapse rounded-lg overflow-hidden shadow-sm">
-                            <thead><tr>
-                                <th>Bit</th><th>Nombre</th><th>Valor = 0</th><th>Valor = 1</th>
-                            </tr></thead>
-                            <tbody>
-                                <tr><td class="font-bold text-indigo-700">V</td><td>Valid (Válido)</td><td>Página NO está en RAM (causará Page Fault si se accede)</td><td>Página está en RAM y el frame es válido</td></tr>
-                                <tr><td class="font-bold text-green-700">U</td><td>Used (Usado / Referenciado)</td><td>No se ha accedido desde la última revisión</td><td>Se ha accedido recientemente (útil para LRU / Segunda Oportunidad)</td></tr>
-                                <tr><td class="font-bold text-orange-700">D</td><td>Dirty (Sucio / Modificado)</td><td>Página no modificada desde que se cargó (no necesita escribirse al disco)</td><td>Página fue modificada  debe escribirse al disco antes de ser reemplazada</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="border-l-4 border-usm-burgundy pl-4 bg-red-50 py-2 rounded-r text-xs text-slate-700">
-                        <strong>Observación:</strong> La entrada con <code>V=0, U=1</code> es incorrecta. Si la página no es válida (no está en RAM), no puede haberse "usado" recientemente. El bit U solo tiene sentido cuando V=1.
-                    </div>
-                </div>
-            </div>
-
-            <!-- P9 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q9',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-blue-100 text-blue-800">MMU / TLB</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P9 — ¿Cómo funciona el TLB (Translation Lookaside Buffer)?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q9" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">Sin TLB, cada acceso a memoria requiere <strong>dos accesos a RAM</strong>: primero a la tabla de páginas y luego al dato real  muy lento.</p>
-                    <p class="mb-3">El <strong>TLB</strong> es una memoria <strong>caché especial dentro de la MMU</strong> (hardware muy rápido) que almacena las traducciones más recientes <code>página virtual  frame físico</code>.</p>
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs space-y-2">
-                        <p class="font-bold text-usm-navy">Funcionamiento:</p>
-                        <ol class="list-decimal pl-5 space-y-1 text-slate-700">
-                            <li><strong>TLB Hit:</strong> La página solicitada está en el TLB  se obtiene el número de frame directamente, sin acceder a la tabla de páginas en RAM. Muy rápido.</li>
-                            <li><strong>TLB Miss:</strong> La página no está en el TLB  se accede a la tabla de páginas en RAM, se obtiene el frame, se carga la traducción en el TLB (reemplazando una entrada vieja), y luego se accede al dato.</li>
-                        </ol>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">El TLB aprovecha la <em>localidad temporal</em>: los programas tienden a acceder a las mismas páginas repetidamente. Una tasa de acierto alta (>95%) lo hace muy eficiente.</p>
-                </div>
-            </div>
-
-            <!-- P10 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q10',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-teal-100 text-teal-800">Segmentación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P10 — En Segmentación Paginada tipo Linux, ¿cuándo ocurre un SEGMENTATION VIOLATION?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q10" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">En un modelo de <strong>Segmentación Paginada</strong>, el espacio de dirección virtual del proceso está dividido en segmentos (código, datos, pila, heap…), y cada segmento está internamente paginado.</p>
-                    <p class="font-bold text-usm-burgundy mb-2">Un SEGMENTATION VIOLATION ocurre cuando:</p>
-                    <ul class="list-disc pl-5 space-y-1.5 text-xs text-slate-700">
-                        <li>El proceso intenta acceder a una <strong>dirección fuera de los límites de sus segmentos</strong> (ej. acceder al segmento de código de otro proceso, desreferenciar un puntero nulo).</li>
-                        <li>El proceso intenta una <strong>operación no permitida</strong> por los bits de protección del segmento: ej. escribir en un segmento de solo lectura (bit W=0 en RWX), o ejecutar datos.</li>
-                        <li>El segmento <strong>no existe</strong> en el espacio de dirección del proceso (acceso a dirección completamente inválida).</li>
-                    </ul>
-                    <div class="mt-3 bg-slate-800 text-white text-xs rounded p-3">
-                        <strong class="text-yellow-300">Diferencia clave:</strong> Page Fault = página válida pero no en RAM (recuperable). Segmentation Violation = acceso ilegal al espacio de dirección (generalmente fatal  el proceso muere con señal SIGSEGV).
-                    </div>
-                </div>
-            </div>
-
-            <!-- P11 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q11',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-indigo-100 text-indigo-800">Paginación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P11 — ¿Cuáles son las ventajas y desventajas de elegir páginas de tamaño pequeño vs. grande?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q11" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <div class="overflow-x-auto">
-                        <table class="page-table w-full border-collapse">
-                            <thead><tr><th>Aspecto</th><th>Páginas Pequeñas</th><th>Páginas Grandes</th></tr></thead>
-                            <tbody>
-                                <tr><td class="font-semibold">Fragmentación interna</td><td class="text-green-700">Menor (menos desperdicio al final)</td><td class="text-red-700">Mayor</td></tr>
-                                <tr><td class="font-semibold">Tamaño tabla de páginas</td><td class="text-red-700">Enorme (más entradas)</td><td class="text-green-700">Compacta</td></tr>
-                                <tr><td class="font-semibold">TLB efficiency</td><td class="text-red-700">Más misses (cobertura por entrada menor)</td><td class="text-green-700">Cubre más espacio</td></tr>
-                                <tr><td class="font-semibold">I/O por Page Fault</td><td class="text-green-700">Menor (menos datos a mover)</td><td class="text-red-700">Mayor transferencia</td></tr>
-                                <tr><td class="font-semibold">Localidad de ref.</td><td class="text-green-700">Más precisión (solo lo necesario)</td><td class="text-red-700">Carga datos innecesarios</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-3">En la práctica (ej. Linux x86-64) se usan páginas de <strong>4 KB</strong> con soporte opcional de "huge pages" de 2 MB para casos especiales (bases de datos, video).</p>
-                </div>
-            </div>
-
+        <div class="grid md:grid-cols-2 gap-5">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm">
+            <p class="font-bold text-navy mb-2">Servicios básicos · 1. Interfaz con el hardware</p>
+            <ul class="space-y-1 text-slate-600 text-[13px]">
+              <li>• Control de periféricos.</li>
+              <li>• Reloj y temporizadores: tiempo compartido, tiempo real, <em>wakeup</em>.</li>
+              <li>• Tratamiento de fallas de direccionamiento y de cálculo.</li>
+              <li>• Memoria transparente para las tareas: memoria virtual, direcciones virtuales y reales.</li>
+              <li>• Tratamiento de la falta de recursos.</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm">
+            <p class="font-bold text-burg mb-2">Servicios básicos · 2. Interfaz con usuarios y tareas</p>
+            <ul class="space-y-1 text-slate-600 text-[13px]">
+              <li>• Inicialización y ejecución de procesos.</li>
+              <li>• Tratamiento de las system calls.</li>
+              <li>• Mecanismo de protección: modo <strong>SYSTEM</strong> y modo <strong>USER</strong>.</li>
+            </ul>
+          </div>
         </div>
-    </section>
+      </div>
 
-    <!-- ============================================================ -->
-    <!-- BLOQUE 3: GESTIÓN DEL TIEMPO E INTERRUPCIONES               -->
-    <!-- ============================================================ -->
-
-    <!-- ============================================================ -->
-    <!-- BLOQUE 4: ALGORITMOS DE REEMPLAZO DE PÁGINAS               -->
-    <!-- ============================================================ -->
-    <section id="seccion-reemplazo" class="mb-16">
-        <h3 class="section-title text-2xl font-bold mb-8 pb-3">Bloque 3 — Algoritmos de Reemplazo de Páginas</h3>
-        <div class="space-y-5">
-
-            <!-- P14 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q14',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-yellow-100 text-yellow-800">Reemplazo</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P12 — ¿Qué es una "página víctima"? ¿Qué hace el SO con ella si tiene D=1?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q14" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">Cuando ocurre un Page Fault y no hay frames libres, el SO debe elegir una página ya cargada en RAM para desalojar y liberar su frame. Esta página elegida se llama <strong>página víctima</strong>.</p>
-                    <div class="grid sm:grid-cols-2 gap-4 text-xs">
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-green-700 mb-1">Víctima con D=0 (Limpia)</p>
-                            <p class="text-slate-600">La página no fue modificada desde que se cargó. Su copia en disco sigue siendo válida. El SO simplemente descarta la página de la RAM (sin escribir al disco). Rápido y barato.</p>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4">
-                            <p class="font-bold text-red-700 mb-1">Víctima con D=1 (Sucia)</p>
-                            <p class="text-slate-600">La página fue modificada. El SO <strong>debe escribirla al disco</strong> (swap write) antes de liberar el frame, para no perder los cambios. Costoso: implica una operación I/O adicional.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P15 — FIFO simulación -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q15',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-yellow-100 text-yellow-800">FIFO</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P13 — Ejecuta FIFO con 3 frames sobre la secuencia del Certamen 3. ¿Cuántos Page Faults?</p>
-                        <p class="text-xs text-slate-500 mt-1">Secuencia: 1 2 0 1 3 1 2 1 4 3 1 2 1 4</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q15" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="text-xs text-slate-500 mb-3">3 frames disponibles. FIFO reemplaza siempre la página que lleva más tiempo cargada (la más antigua).</p>
-                    <div class="overflow-x-auto">
-                        <table class="sim-table border-collapse w-full text-center mb-3">
-                            <thead>
-                                <tr>
-                                    <th>Tiempo</th>
-                                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th>
-                                </tr>
-                                <tr>
-                                    <th>Página</th>
-                                    <th>1</th><th>2</th><th>0</th><th>1</th><th>3</th><th>1</th><th>2</th><th>1</th><th>4</th><th>3</th><th>1</th><th>2</th><th>1</th><th>4</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame 1</td>
-                                    <td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td><td>2</td><td>2</td><td>2</td>
-                                </tr>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame 2</td>
-                                    <td>—</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td>
-                                </tr>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame 3</td>
-                                    <td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-bold">Resultado</td>
-                                    <td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="bg-red-50 border border-red-200 rounded-lg p-3 text-xs">
-                        <strong class="text-red-700">Total Page Faults FIFO = 11</strong>
-                        <p class="text-slate-600 mt-1">FIFO no considera la frecuencia de uso de las páginas: puede expulsar una página muy usada solo porque es "antigua".</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P16 — LRU simulación -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q16',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-yellow-100 text-yellow-800">LRU</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P14 — Ejecuta LRU con 3 frames sobre la misma secuencia. ¿Cuántos Page Faults genera y por qué menos que FIFO?</p>
-                        <p class="text-xs text-slate-500 mt-1">Secuencia: 1 2 0 1 3 1 2 1 4 3 1 2 1 4</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q16" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="text-xs text-slate-500 mb-3">LRU (Least Recently Used): reemplaza la página que no se ha utilizado durante más tiempo.</p>
-                    <div class="overflow-x-auto">
-                        <table class="sim-table border-collapse w-full text-center mb-3">
-                            <thead>
-                                <tr>
-                                    <th>Tiempo</th>
-                                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th>
-                                </tr>
-                                <tr>
-                                    <th>Página</th>
-                                    <th>1</th><th>2</th><th>0</th><th>1</th><th>3</th><th>1</th><th>2</th><th>1</th><th>4</th><th>3</th><th>1</th><th>2</th><th>1</th><th>4</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame A</td>
-                                    <td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td>
-                                </tr>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame B</td>
-                                    <td>—</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td>
-                                </tr>
-                                <tr class="frame">
-                                    <td class="font-bold text-usm-navy">Frame C</td>
-                                    <td>—</td><td>—</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td><td>2</td>
-                                </tr>
-                                <tr>
-                                    <td class="font-bold">Resultado</td>
-                                    <td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td><td class="hit">HIT</td><td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="fault">PF</td><td class="hit">HIT</td><td class="hit">HIT</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="bg-green-50 border border-green-200 rounded-lg p-3 text-xs">
-                        <strong class="text-green-700">Total Page Faults LRU ≈ 9-10</strong>
-                        <p class="text-slate-600 mt-1">En este ejemplo específico los conteos son similares. En general, LRU supera a FIFO porque usa el <strong>principio de localidad temporal</strong>: si una página se usó recientemente, es probable que vuelva a usarse pronto, por lo que es mala víctima. FIFO ignora esto.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- P17 — Segunda Oportunidad -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q17',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-yellow-100 text-yellow-800">Reemplazo</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P15 — Explica el algoritmo de la Segunda Oportunidad (Clock Algorithm).</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q17" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">La Segunda Oportunidad es una mejora de FIFO que incorpora el <strong>bit U (Used/Referenced)</strong> para evitar expulsar páginas usadas recientemente.</p>
-                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 text-xs mb-3">
-                        <p class="font-bold text-usm-navy mb-2">Funcionamiento (cola circular tipo reloj):</p>
-                        <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
-                            <li>Organiza las páginas en una cola circular (manecilla del reloj).</li>
-                            <li>Al necesitar una víctima, examina la página apuntada por la manecilla.</li>
-                            <li>Si <strong>U = 0</strong>  la página no fue usada recientemente  es elegida como víctima y se expulsa.</li>
-                            <li>Si <strong>U = 1</strong>  le da una "segunda oportunidad": pone U=0 (la "perdona"), avanza la manecilla a la siguiente, y repite.</li>
-                            <li>Si todas las páginas tienen U=1, la manecilla da una vuelta completa, resetea todos los bits, y al regresar al inicio, esa primera página se convierte en víctima.</li>
-                        </ol>
-                    </div>
-                    <p class="text-xs text-slate-500">Es una buena aproximación práctica de LRU sin el costo de hardware de mantener timestamps exactos para cada acceso.</p>
-                </div>
-            </div>
-
-            <!-- P18 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q18',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-red-100 text-red-800">Hiperpaginación</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P16 — ¿Qué es la hiperpaginación (thrashing)? ¿Cómo ocurre?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q18" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3"><strong>Hiperpaginación (Thrashing)</strong> es una situación patológica donde el sistema pasa más tiempo realizando operaciones de swap (cargando y descargando páginas entre disco y RAM) que ejecutando código de los procesos.</p>
-                    <div class="bg-red-50 border border-red-200 rounded-lg p-4 text-xs mb-3">
-                        <p class="font-bold text-red-700 mb-2">Ciclo vicioso que la origina:</p>
-                        <ol class="list-decimal pl-5 space-y-1.5 text-slate-700">
-                            <li>El SO intenta maximizar la CPU  carga muchos procesos en RAM.</li>
-                            <li>Con tantos procesos, cada uno tiene muy pocos frames  Page Faults continuos.</li>
-                            <li>El SO expulsa páginas de otros procesos para atender los faults  esos otros procesos generan sus propios faults.</li>
-                            <li>El SO está permanentemente ocupado con I/O de paginación  uso de CPU cae al 0%.</li>
-                            <li>El planificador interpreta "baja CPU" como señal de cargar más procesos  empeora la situación.</li>
-                        </ol>
-                    </div>
-                    <div class="border-l-4 border-usm-gold pl-3 py-1 bg-amber-50 rounded-r text-xs text-slate-700">
-                        <strong>Solución:</strong> Algoritmo Working Set: asegurar que cada proceso tenga suficientes frames para mantener su conjunto de trabajo activo en RAM. Si no hay suficientes frames, suspender el proceso en vez de dejarlo en thrashing.
-                    </div>
-                </div>
-            </div>
-
-            <!-- P19 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q19',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-purple-100 text-purple-800">Óptimo</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P17 — ¿Por qué el algoritmo de reemplazo Óptimo existe teóricamente pero no se puede aplicar en la práctica?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q19" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">El <strong>Algoritmo Óptimo (OPT / MIN)</strong> elige como víctima la página que <em>no será usada durante el período más largo en el futuro</em>. Esto garantiza el mínimo número posible de Page Faults para cualquier secuencia de referencias.</p>
-                    <p class="font-bold text-usm-burgundy mb-2">¿Por qué no es implementable?</p>
-                    <p class="text-xs text-slate-700 mb-3">Requiere conocer de antemano el <strong>futuro completo de accesos a páginas</strong>, lo cual es imposible en un sistema real donde los accesos dependen de las entradas del usuario, datos de red, etc.</p>
-                    <div class="bg-slate-800 text-white text-xs rounded-lg p-3">
-                        <strong class="text-yellow-300">Uso práctico:</strong> Se usa como <em>benchmark teórico</em>: se ejecuta offline sobre trazas grabadas para comparar qué tan cerca llega un algoritmo real (LRU, Working Set) al mínimo teórico.
-                    </div>
-                </div>
-            </div>
-
-            <!-- P20 -->
-            <div class="card rounded-xl overflow-hidden">
-                <button onclick="toggleQ('q20',this)" class="w-full bg-slate-50 hover:bg-slate-100 text-left px-6 py-4 flex justify-between items-center transition-colors">
-                    <div>
-                        <span class="cat-pill bg-purple-100 text-purple-800">Working Set</span>
-                        <p class="font-bold text-usm-navy text-sm sm:text-base">P18 — En el algoritmo Working Set, ¿qué consecuencias tiene elegir un Δt demasiado pequeño o demasiado grande?</p>
-                    </div>
-                    <svg class="w-5 h-5 text-slate-400 accordion-icon flex-shrink-0 ml-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-                </button>
-                <div id="q20" class="hidden px-6 py-5 bg-white border-t border-slate-100 text-sm text-slate-700 leading-relaxed animate-fadeIn">
-                    <p class="mb-3">El <strong>Working Set W(t, Δt)</strong> es el conjunto de páginas accedidas por un proceso en el intervalo de tiempo [t−Δt, t]. El SO garantiza que estas páginas estén en RAM.</p>
-                    <div class="grid sm:grid-cols-2 gap-4 text-xs">
-                        <div class="bg-orange-50 border-l-4 border-orange-400 rounded-r-lg p-4">
-                            <p class="font-bold text-orange-700 mb-2">Δt demasiado pequeño</p>
-                            <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                                <li>El working set estimado es muy pequeño (pocas páginas).</li>
-                                <li>No captura todas las páginas que el proceso realmente necesita.</li>
-                                <li><strong>Resultado: muchos Page Faults</strong>  posible hiperpaginación.</li>
-                            </ul>
-                        </div>
-                        <div class="bg-blue-50 border-l-4 border-blue-400 rounded-r-lg p-4">
-                            <p class="font-bold text-blue-700 mb-2">Δt demasiado grande</p>
-                            <ul class="list-disc pl-4 space-y-1 text-slate-700">
-                                <li>El working set incluye páginas de fases anteriores del proceso (ya innecesarias).</li>
-                                <li>Se asignan más frames de los necesarios  otros procesos tienen menos frames.</li>
-                                <li><strong>Resultado: desperdicio de RAM</strong>  menos multiprogramación.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="mt-3 bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs text-center text-slate-600">
-                        El Δt ideal captura exactamente la <em>fase de localidad actual</em> del proceso, ni más ni menos.
-                    </div>
-                </div>
-            </div>
-
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">1.1</span> El kernel y el hardware</h3>
+        <div class="grid md:grid-cols-2 gap-7 items-start">
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div class="box def"><h5>El kernel</h5>Parte del sistema que hace las operaciones básicas de gestión del hardware y de las tareas.</div>
+            <p><strong>Acciones básicas (difíciles):</strong> corrección de instrucciones, accesos a memoria, control de periféricos, gestión del tiempo. <strong>El hardware hace gran parte solo</strong>; el kernel interviene <em>excepcionalmente</em>, cuando el hardware detecta una falla o necesita una decisión.</p>
+            <p><strong>Otras acciones</strong>, a mediano y largo plazo: memoria, discos, contabilidad.</p>
+            <p>El kernel interactúa con el <strong>procesador</strong> (ejecución de tareas, system calls, control de instrucciones), con la <strong>memoria</strong> (asignación, protección, memoria virtual, paginación, segmentación) y con los <strong>periféricos</strong> (E/S, almacenamiento, reloj). <strong>Cada periférico tiene un controlador que genera una interrupción</strong> cuando necesita al sistema.</p>
+          </div>
+          <div class="diagram">
+            <svg viewBox="0 0 420 330" width="100%" style="max-width:420px;font-family:Montserrat,sans-serif">
+              <g font-size="10.5" font-weight="700" text-anchor="middle">
+                <rect x="15" y="12" width="120" height="52" rx="8" fill="#bfdbfe" stroke="#3b82f6"/><text x="75" y="34" fill="#1e3a8a">CPU</text><text x="75" y="50" fill="#1e3a8a" font-size="9" font-weight="600">+ caché L1/L2</text>
+                <rect x="150" y="12" width="120" height="52" rx="8" fill="#ddd6fe" stroke="#8b5cf6"/><text x="210" y="34" fill="#4c1d95">MMU</text><text x="210" y="50" fill="#4c1d95" font-size="9" font-weight="600">virtual → real</text>
+                <rect x="285" y="12" width="120" height="52" rx="8" fill="#bbf7d0" stroke="#22c55e"/><text x="345" y="34" fill="#14532d">RAM</text><text x="345" y="50" fill="#14532d" font-size="9" font-weight="600">controlador de memoria</text>
+                <rect x="15" y="92" width="390" height="30" rx="8" fill="#fde68a" stroke="#f59e0b"/><text x="210" y="112" fill="#78350f">Bus CPU (interconexión del sistema)</text>
+                <rect x="15" y="150" width="185" height="36" rx="8" fill="#fed7aa" stroke="#f97316"/><text x="107" y="172" fill="#7c2d12">Controlador PCI Express</text>
+                <rect x="220" y="150" width="185" height="36" rx="8" fill="#e2e8f0" stroke="#64748b"/><text x="312" y="166" fill="#334155">Controlador de</text><text x="312" y="179" fill="#334155">interrupciones (IRQ)</text>
+                <rect x="15" y="215" width="88" height="40" rx="7" fill="#fff" stroke="#94a3b8"/><text x="59" y="232" fill="#334155" font-size="9.5">NVMe / SSD</text><text x="59" y="245" fill="#64748b" font-size="8.5">disco</text>
+                <rect x="112" y="215" width="88" height="40" rx="7" fill="#fff" stroke="#94a3b8"/><text x="156" y="232" fill="#334155" font-size="9.5">GPU / NPU</text><text x="156" y="245" fill="#64748b" font-size="8.5">pantalla</text>
+                <rect x="220" y="215" width="88" height="40" rx="7" fill="#fff" stroke="#94a3b8"/><text x="264" y="232" fill="#334155" font-size="9.5">USB</text><text x="264" y="245" fill="#64748b" font-size="8.5">teclado, mouse</text>
+                <rect x="317" y="215" width="88" height="40" rx="7" fill="#fff" stroke="#94a3b8"/><text x="361" y="232" fill="#334155" font-size="9.5">Red</text><text x="361" y="245" fill="#64748b" font-size="8.5">Ethernet / Wi-Fi</text>
+              </g>
+              <g stroke="#64748b" stroke-width="1.8">
+                <line x1="75" y1="64" x2="75" y2="92"/><line x1="210" y1="64" x2="210" y2="92"/><line x1="345" y1="64" x2="345" y2="92"/>
+                <line x1="107" y1="122" x2="107" y2="150"/><line x1="312" y1="122" x2="312" y2="150"/>
+                <line x1="59" y1="186" x2="59" y2="215"/><line x1="156" y1="186" x2="156" y2="215"/><line x1="200" y1="168" x2="220" y2="168"/>
+              </g>
+              <g stroke="#be185d" stroke-width="1.5" stroke-dasharray="4,3" fill="none">
+                <path d="M59,255 V285 H312 V186"/><path d="M156,255 V285"/><path d="M264,255 V285"/><path d="M361,255 V285 H312"/>
+              </g>
+              <text x="210" y="304" text-anchor="middle" font-size="9.5" font-weight="700" fill="#be185d">Cada controlador avisa con una interrupción → IRQ → CPU</text>
+              <text x="210" y="320" text-anchor="middle" font-size="9" fill="#64748b">El CPU además lee/escribe sus puertos de E/S con instrucciones especiales</text>
+            </svg>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
+  <!-- ═══════════ 2 PROCESOS ═══════════ -->
+  <section id="s-procesos" class="mb-20">
+    <p class="kicker mb-1">Sección 2</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Procesos</h2>
+    <div class="space-y-8">
 
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">2.0</span> Qué es un proceso</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div class="box def"><h5>Proceso</h5>Ejecución secuencial de las instrucciones de un programa, dentro de un espacio de trabajo (memoria) y con un conjunto de variables (datos).</div>
+            <p>Tiene un <strong>identificador único</strong> asignado al crearse (en UNIX/Linux, el <strong>PID</strong>) y un espacio de trabajo con: el <strong>código</strong> ejecutable, una <strong>pila de ejecución</strong>, <strong>variables y constantes</strong> (a veces compartidas) y la lista de <strong>archivos y periféricos abiertos</strong>.</p>
+            <div class="box warn"><h5>Programa ≠ proceso</h5>Varias ejecuciones del mismo programa generan varios procesos <strong>distintos</strong>: abre tres terminales con <code>bash</code> y tendrás tres PID.</div>
+          </div>
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div class="box key"><h5>Espacio de trabajo (workspace)</h5>Conjunto de direcciones de instrucciones y variables a las que el proceso accede directamente: la memoria asociada (segmentos, páginas) y el registro <strong>PC</strong> (Program Counter), que apunta a la instrucción actual.</div>
+            <p>Con cada instrucción el espacio de trabajo cambia de estado (mínimo, cambia el PC). La secuencia de estados es la <strong>huella</strong> o historia de la ejecución.</p>
+            <p>El sistema solo puede darle el procesador a un proceso si su espacio de trabajo está <strong>en memoria</strong>. Con memoria virtual basta con las partes útiles en el instante <em>t</em>.</p>
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <p class="font-bold text-navy text-xs mb-2">Un proceso se ejecuta hasta que…</p>
+              <ul class="text-[13px] space-y-1">
+                <li><span class="tag bg-green-100 text-green-800 mr-1">bloqueo</span> espera una E/S, un timer…</li>
+                <li><span class="tag bg-blue-100 text-blue-800 mr-1">requisición</span> el sistema quiere ejecutar otro (fin de quantum…)</li>
+                <li><span class="tag bg-rose-100 text-rose-800 mr-1">falla</span> acceso prohibido a memoria, excepción…</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">2.2</span> Estados de un proceso <span class="tag bg-blue-50 text-navy border border-blue-200 ml-auto">simulador</span></h3>
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 text-xs">
+          <div class="rounded-xl p-4 border border-amber-200 bg-amber-50"><p class="font-bold text-amber-800 text-sm mb-1">LISTO (READY)</p>No espera ningún evento (E/S, timer, sincronización). Es <strong>candidato</strong> para el scheduler.</div>
+          <div class="rounded-xl p-4 border border-sky-200 bg-sky-50"><p class="font-bold text-sky-800 text-sm mb-1">EN EJECUCIÓN (RUNNING)</p>El procesador estaba libre y el scheduler lo eligió. Si se acaba su quantum, vuelve a READY.</div>
+          <div class="rounded-xl p-4 border border-green-200 bg-green-50"><p class="font-bold text-green-800 text-sm mb-1">BLOQUEADO (SLEEPING)</p>Espera fin de E/S, un timer o una sincronización. <strong>No</strong> es candidato al procesador.</div>
+        </div>
+        <div class="diagram mb-4"><svg id="st-svg" viewBox="0 0 720 400" width="100%" style="max-width:720px;font-family:Montserrat,sans-serif"></svg></div>
+        <div class="grid md:grid-cols-5 gap-4">
+          <div class="md:col-span-3">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Eventos posibles desde <span id="st-cur" class="text-navy"></span></p>
+            <div id="st-events" class="flex flex-wrap gap-2 mb-3"></div>
+            <button class="btn sec" onclick="stReset()">Reiniciar</button>
+          </div>
+          <div class="md:col-span-2"><div id="st-log" class="log" style="height:150px"></div></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-4 mt-6">
+          <div class="box key"><h5>Swap</h5>Si falta memoria, el sistema saca procesos a disco (<em>swap out</em>): READY y SLEEPING tienen versión «en memoria» y «no en memoria». Un proceso fuera de memoria no puede ejecutarse aunque esté READY.</div>
+          <div class="box warn"><h5>Ojo con la flecha</h5>No existe SLEEPING → RUNNING: al terminar la E/S el proceso pasa a READY y debe esperar a que el scheduler lo elija.</div>
+          <div class="box def"><h5>Detalle del apunte</h5>En la figura, el estado de abajo a la izquierda dice «SLEEPING IN MEMORY» dos veces; el de la izquierda es <strong>SLEEPING NOT IN MEMORY</strong> (se llega por swap out).</div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">2.3</span> Descriptor de proceso y <code class="text-[1.1rem]">task_struct</code></h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="text-sm text-slate-700 leading-relaxed space-y-3">
+            <p>Para cada proceso el sistema mantiene un <strong>descriptor</strong> con todo lo necesario para gestionarlo (en libros: PCB). En Linux es la estructura <code>task_struct</code>.</p>
+            <ul class="space-y-1 text-[13px]">
+              <li>• Usuario propietario.</li>
+              <li>• Estado (READY, SLEEPING…).</li>
+              <li>• Espacio para <strong>salvar los registros y el PC</strong> al conmutar.</li>
+              <li>• Descripción del espacio de memoria (segmentos, páginas).</li>
+              <li>• Recursos: archivos abiertos, E/S en curso.</li>
+            </ul>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Campo de <code class="text-white">task_struct</code></th><th>Para qué</th></tr></thead>
+              <tbody>
+                <tr><td class="mono text-xs">state</td><td>−1 no ejecutable, 0 ejecutable, &gt;0 detenido</td></tr>
+                <tr><td class="mono text-xs">stack</td><td>Pila sistema (kernel) del proceso: ahí se salva el contexto</td></tr>
+                <tr><td class="mono text-xs">pid, tgid</td><td>ID del proceso y del grupo (hilos de un mismo proceso comparten tgid)</td></tr>
+                <tr><td class="mono text-xs">prio, static_prio, normal_prio, rt_priority</td><td>Prioridades para el scheduler</td></tr>
+                <tr><td class="mono text-xs">nvcsw / nivcsw</td><td>Conmutaciones <strong>voluntarias</strong> (se bloqueó) / <strong>involuntarias</strong> (le quitaron la CPU)</td></tr>
+                <tr><td class="mono text-xs">utime / stime</td><td>Tiempo en modo usuario / modo sistema</td></tr>
+                <tr><td class="mono text-xs">min_flt / maj_flt</td><td>Page faults sin disco / con disco</td></tr>
+                <tr><td class="mono text-xs">start_time</td><td>Momento de creación (ns)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mt-6">
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Estados en Linux y la letra que muestra <code>ps</code></p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Constante</th><th>ps</th><th>Equivale a</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono text-xs">TASK_RUNNING</td><td class="mono font-bold">R</td><td>READY <strong>o</strong> RUNNING (Linux no los distingue)</td></tr>
+                  <tr><td class="mono text-xs">TASK_INTERRUPTIBLE</td><td class="mono font-bold">S</td><td>SLEEPING; una señal lo puede despertar</td></tr>
+                  <tr><td class="mono text-xs">TASK_UNINTERRUPTIBLE</td><td class="mono font-bold">D</td><td>SLEEPING sin señales (típico: E/S de disco)</td></tr>
+                  <tr><td class="mono text-xs">__TASK_STOPPED</td><td class="mono font-bold">T</td><td>Detenido (Ctrl+Z, SIGSTOP)</td></tr>
+                  <tr><td class="mono text-xs">EXIT_ZOMBIE</td><td class="mono font-bold">Z</td><td>Terminó, el padre aún no hace <code>wait()</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Míralo en tu máquina</p>
+<div class="codebox"><span class="cc"># estado y PID de tus procesos</span>
+$ ps -o pid,stat,comm
+<span class="cc"># contadores de conmutación del proceso 1234</span>
+$ grep ctxt /proc/1234/status
+voluntary_ctxt_switches:    <span class="cs">152</span>   <span class="cc">← nvcsw</span>
+nonvoluntary_ctxt_switches: <span class="cs">9</span>     <span class="cc">← nivcsw</span>
+<span class="cc"># tiempo user vs sys</span>
+$ time ls -R / > /dev/null</div>
+            <p class="text-xs text-slate-500 mt-2">Un proceso que hace mucha E/S acumula conmutaciones voluntarias; uno que solo calcula, involuntarias.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 INTERRUPCIONES ═══════════ -->
+  <section id="s-hw" class="mb-20">
+    <p class="kicker mb-1">Sección 3</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Interfaces con el hardware</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">3.0</span> Dos mecanismos de comunicación</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mb-5 text-sm">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-5"><p class="font-bold text-sky-800 mb-2">① Puertos de E/S</p><p class="text-slate-600 text-[13px]">Cada periférico y circuito tiene uno o más puertos. El procesador tiene <strong>instrucciones especiales</strong> (en x86, <code>in</code>/<code>out</code>) para leer y escribir datos a través de ellos. La iniciativa es del <strong>CPU</strong>.</p></div>
+          <div class="bg-orange-50 border border-orange-200 rounded-xl p-5"><p class="font-bold text-orange-800 mb-2">② Interrupciones</p><p class="text-slate-600 text-[13px]">El periférico avisa cuando está listo (fin de E/S), el hardware avisa cuando hay un error (excepción) y el reloj avisa periódicamente. La iniciativa es del <strong>hardware</strong>.</p></div>
+        </div>
+        <div class="box key"><h5>¿Por qué no simplemente preguntar todo el rato (polling)?</h5>Leer un puerto en un ciclo para saber si el disco terminó gasta CPU que otro proceso podría usar. Con interrupciones, el CPU ejecuta otro proceso mientras tanto y solo se detiene cuando hay algo que atender: se reduce el <em>idle wait</em>. (El polling sí conviene cuando el evento es casi inmediato, por ejemplo en redes muy rápidas).</div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">3.1</span> Interrupciones y excepciones</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div class="box key"><h5>Interrupción</h5>Evento hardware <strong>esperado</strong> por el SO: fin de una E/S, el reloj. Es funcionamiento normal.</div>
+          <div class="box warn"><h5>Excepción</h5>Evento hardware <strong>inesperado</strong>, resultado de un error: división por cero, violación de derechos de acceso, error de un periférico.</div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm mb-6">
+          <div class="bg-purple-50 border border-purple-200 rounded-xl p-5"><p class="font-bold text-purple-800 mb-2">Excepciones asincrónicas</p><p class="text-slate-600 text-[13px]">No las causa la instrucción en curso: sector dañado del disco, falla de una placa de memoria o de un procesador, falla de alimentación. Pueden llegar en cualquier punto del programa.</p></div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-5"><p class="font-bold text-rose-800 mb-2">Excepciones sincrónicas</p><p class="text-slate-600 text-[13px]">Provocadas <strong>por la instrucción</strong> en curso: violación de protección (segmentation violation, FPU error), errores de cálculo (zero divide), falta de datos en memoria (page fault). El PC apunta a la culpable.</p></div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-navy">Clasificador: ¿qué tipo de evento es?</h4>
+            <span id="cls-score" class="tag bg-slate-100 text-slate-700 border border-slate-200">0 / 0</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Elige una categoría para cada evento. Una excepción sincrónica es lo mismo que un TRAP por error (sección 5).</p>
+          <div id="cls-list" class="space-y-2"></div>
+          <button class="btn sec mt-4" onclick="clsInit()">Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3.2 MASKING ═══════════ -->
+  <section id="s-mask" class="mb-20">
+    <p class="kicker mb-1">Sección 3.2 – 3.3</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Atomicidad, masking y salvar el contexto</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">3.2</span> Interrupt masking</h3>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <div class="box def"><h5>Operación atómica</h5>Se hace completa o no se hace (ni siquiera empieza). Una vez que empieza, no se puede interrumpir.</div>
+            <p>Para garantizarlo, el sistema usa el <strong>controlador de interrupciones (IRQ controller)</strong> para prohibir momentáneamente una o más interrupciones (<strong>MASKING</strong>) y después restablecerlas (<strong>UNMASKING</strong>).</p>
+            <div class="box ok"><h5>Clave</h5>Una interrupción enmascarada <strong>no se pierde</strong>: queda en una lista de interrupciones <strong>pendientes</strong> y se entrega al desenmascarar.</div>
+            <p class="text-[13px]">Ejemplo: el kernel mueve un proceso de la lista SLEEPING a la lista READY. Si a mitad de cambiar los punteros llega el reloj y el scheduler recorre esa lista, la encuentra rota. Enmascarar convierte ese tramo en atómico.</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Rutina de interrupción (diagrama)</p>
+            <div class="diagram">
+              <svg viewBox="0 0 360 340" width="100%" style="max-width:360px;font-family:Montserrat,sans-serif">
+                <defs><marker id="ra" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker></defs>
+                <g font-size="10" font-weight="700" text-anchor="middle">
+                  <rect x="10" y="20" width="70" height="40" rx="20" fill="#fecaca" stroke="#ef4444"/><text x="45" y="44" fill="#991b1b">INTR</text>
+                  <rect x="100" y="15" width="80" height="50" rx="6" fill="#bae6fd" stroke="#0284c7"/><text x="140" y="44" fill="#0c4a6e">Proceso usuario</text>
+                  <rect x="100" y="275" width="80" height="50" rx="6" fill="#bae6fd" stroke="#0284c7"/><text x="140" y="304" fill="#0c4a6e">Proceso usuario</text>
+                  <rect x="215" y="10" width="120" height="30" rx="6" fill="#fed7aa" stroke="#f97316"/><text x="275" y="29" fill="#7c2d12">Interrupt Service Routine</text>
+                  <rect x="215" y="55" width="120" height="30" rx="6" fill="#fecaca" stroke="#ef4444"/><text x="275" y="74" fill="#991b1b">INTR MASKING</text>
+                  <rect x="215" y="100" width="120" height="30" rx="6" fill="#fde68a" stroke="#f59e0b"/><text x="275" y="119" fill="#78350f">Save Context</text>
+                  <rect x="215" y="145" width="120" height="30" rx="6" fill="#fef08a" stroke="#eab308"/><text x="275" y="164" fill="#713f12">El SO procesa la INTR</text>
+                  <rect x="215" y="190" width="120" height="30" rx="6" fill="#fde68a" stroke="#f59e0b"/><text x="275" y="209" fill="#78350f">Restore Context</text>
+                  <rect x="215" y="235" width="120" height="30" rx="6" fill="#bbf7d0" stroke="#22c55e"/><text x="275" y="254" fill="#14532d">INTR UNMASK</text>
+                </g>
+                <g stroke="#475569" stroke-width="1.6" fill="none">
+                  <line x1="80" y1="40" x2="98" y2="40" marker-end="url(#ra)"/>
+                  <line x1="180" y1="30" x2="213" y2="26" marker-end="url(#ra)"/>
+                  <line x1="275" y1="40" x2="275" y2="53" marker-end="url(#ra)"/><line x1="275" y1="85" x2="275" y2="98" marker-end="url(#ra)"/>
+                  <line x1="275" y1="130" x2="275" y2="143" marker-end="url(#ra)"/><line x1="275" y1="175" x2="275" y2="188" marker-end="url(#ra)"/>
+                  <line x1="275" y1="220" x2="275" y2="233" marker-end="url(#ra)"/>
+                  <path d="M275,265 V300 H182" marker-end="url(#ra)"/>
+                  <line x1="140" y1="65" x2="140" y2="273" stroke-dasharray="4,4" stroke="#94a3b8"/>
+                </g>
+                <text x="228" y="292" font-size="9" fill="#475569" font-weight="700">IRET</text>
+                <text x="150" y="170" font-size="9" fill="#94a3b8" transform="rotate(90 150 170)">el proceso no sabe que fue interrumpido</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border-2 border-slate-200 bg-white p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="font-bold text-navy">Simulador del IRQ controller</h4>
+            <span class="tag bg-blue-50 text-navy border border-blue-200">interactivo</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">Enmascara líneas, genera interrupciones y observa la lista de pendientes. Al desenmascarar se entregan por prioridad (IRQ más bajo primero).</p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <div class="space-y-2" id="irq-lines"></div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-wide">Pendientes</span>
+                <span id="irq-pending" class="text-xs mono"></span>
+              </div>
+              <div id="irq-log" class="log"></div>
+              <div class="flex gap-2 mt-2"><button class="btn sec" onclick="irqReset()">Reiniciar</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">3.3</span> Salvar y restaurar el contexto</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>Al <strong>principio</strong> de la rutina de interrupción el SO salva el contexto del proceso en ejecución; al <strong>final</strong> lo restaura:</p>
+            <ul class="text-[13px] space-y-1"><li>• Todos los registros de usuario del procesador.</li><li>• El modo de ejecución.</li><li>• Algunas tablas de gestión de memoria.</li></ul>
+            <div class="box def"><h5>Contexto de un proceso en el instante t</h5>El valor de <strong>todos los registros</strong> del procesador, su <strong>espacio de trabajo</strong> en memoria (address space) y sus <strong>pilas de ejecución</strong> (de proceso y de sistema).</div>
+            <div class="box warn"><h5>¿Por qué no usar las instrucciones del procesador?</h5>Muchos procesadores traen instrucciones para salvar el contexto, pero son <strong>lentas</strong> y no siempre salvan todos los registros. Linux usa una solución <strong>software</strong>: <code>push</code> de los registros en la <strong>pila sistema del proceso</strong> (no en la pila usuario).</div>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Macro <code>SAVE_ALL</code> de Linux (i386)</p>
+<div class="codebox"><span class="ck">.macro</span> SAVE_ALL
+    <span class="ck">cld</span>                 <span class="cc"># dirección de strings hacia adelante</span>
+    PUSH_GS
+    <span class="ck">pushl</span> <span class="cf">%fs</span>          <span class="cc"># registros de segmento</span>
+    <span class="ck">pushl</span> <span class="cf">%es</span>
+    <span class="ck">pushl</span> <span class="cf">%ds</span>
+    <span class="ck">pushl</span> <span class="cf">%eax</span>         <span class="cc"># registros generales…</span>
+    <span class="ck">pushl</span> <span class="cf">%ebp</span>
+    <span class="ck">pushl</span> <span class="cf">%edi</span>
+    <span class="ck">pushl</span> <span class="cf">%esi</span>
+    <span class="ck">pushl</span> <span class="cf">%edx</span>
+    <span class="ck">pushl</span> <span class="cf">%ecx</span>
+    <span class="ck">pushl</span> <span class="cf">%ebx</span>         <span class="cc"># …todos en la pila SISTEMA</span>
+    <span class="ck">movl</span> $(__USER_DS), <span class="cf">%edx</span>
+    <span class="ck">movl</span> <span class="cf">%edx</span>, <span class="cf">%ds</span>      <span class="cc"># segmentos de datos válidos</span>
+    <span class="ck">movl</span> <span class="cf">%edx</span>, <span class="cf">%es</span>      <span class="cc"># para el código del kernel</span>
+    <span class="ck">movl</span> $(__KERNEL_PERCPU), <span class="cf">%edx</span>
+    <span class="ck">movl</span> <span class="cf">%edx</span>, <span class="cf">%fs</span>      <span class="cc"># datos por CPU</span>
+    SET_KERNEL_GS <span class="cf">%edx</span>
+<span class="ck">.endm</span></div>
+            <p class="text-xs text-slate-500 mt-2">EIP, CS, EFLAGS (y ESP/SS si venía de modo usuario) ya los empujó el <strong>hardware</strong> al entrar a la interrupción; <code>SAVE_ALL</code> agrega el resto. <code>IRET</code> los saca al final.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4 CONMUTACIÓN ═══════════ -->
+  <section id="s-switch" class="mb-20">
+    <p class="kicker mb-1">Sección 4</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Conmutación de procesos</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">4.0</span> Task switching y el flujo de <code class="text-[1.1rem]">schedule()</code></h3>
+        <div class="grid sm:grid-cols-3 gap-3 mb-6 text-xs">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center"><p class="font-bold text-blue-800 mb-1 text-sm">1 · Salvar</p>el contexto del proceso actual, en su pila sistema.</div>
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 text-center"><p class="font-bold text-indigo-800 mb-1 text-sm">2 · Elegir</p>el siguiente proceso READY (scheduler).</div>
+          <div class="bg-purple-50 border border-purple-200 rounded-xl p-4 text-center"><p class="font-bold text-purple-800 mb-1 text-sm">3 · Restaurar</p>el contexto del elegido: registros, pila, address space.</div>
+        </div>
+        <div class="grid md:grid-cols-5 gap-6">
+          <div class="md:col-span-3">
+            <div class="diagram"><svg id="fl-svg" viewBox="0 0 470 330" width="100%" style="max-width:470px;font-family:Montserrat,sans-serif"></svg></div>
+          </div>
+          <div class="md:col-span-2 space-y-3">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Elige qué ocurre</p>
+            <div class="flex flex-col gap-2" id="fl-btns"></div>
+            <div id="fl-msg" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[13px] text-slate-700 min-h-[6rem]">Elige un escenario para ver el camino en el diagrama.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">4.1</span> En Intel: TSS, pila sistema y <code class="text-[1.1rem]">cr3</code></h3>
+        <div class="grid md:grid-cols-2 gap-6 items-start">
+          <div class="diagram">
+            <svg viewBox="0 0 400 300" width="100%" style="max-width:400px;font-family:Montserrat,sans-serif">
+              <defs><marker id="ta" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#475569"/></marker><marker id="tb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#2563eb"/></marker></defs>
+              <rect x="10" y="8" width="380" height="40" rx="6" fill="#fff" stroke="#94a3b8" stroke-dasharray="4,3"/>
+              <g font-size="10" font-weight="700" text-anchor="middle">
+                <rect x="20" y="16" width="50" height="24" rx="4" fill="#e2e8f0"/><text x="45" y="32" fill="#475569">TSS 0</text>
+                <rect x="78" y="16" width="50" height="24" rx="4" fill="#e2e8f0"/><text x="103" y="32" fill="#475569">…</text>
+                <rect x="136" y="16" width="50" height="24" rx="4" fill="#bbf7d0" stroke="#16a34a"/><text x="161" y="32" fill="#14532d">TSS i</text>
+                <rect x="214" y="16" width="50" height="24" rx="4" fill="#fde68a" stroke="#d97706"/><text x="239" y="32" fill="#78350f">TSS j</text>
+                <rect x="330" y="16" width="50" height="24" rx="4" fill="#e2e8f0"/><text x="355" y="32" fill="#475569">TSS N</text>
+                <rect x="40" y="80" width="60" height="40" rx="5" fill="#bfdbfe" stroke="#3b82f6"/><text x="70" y="96" fill="#1e3a8a">SS</text><text x="70" y="112" fill="#1e3a8a">ESP</text>
+                <rect x="300" y="80" width="60" height="40" rx="5" fill="#bfdbfe" stroke="#3b82f6"/><text x="330" y="96" fill="#1e3a8a">SS</text><text x="330" y="112" fill="#1e3a8a">ESP</text>
+                <rect x="160" y="125" width="40" height="22" rx="4" fill="#1e293b"/><text x="180" y="140" fill="#fff">cr3</text>
+                <text x="290" y="141" fill="#475569" font-weight="600" font-size="9">task[j]→mm_struct</text>
+                <rect x="20" y="165" width="140" height="80" rx="6" fill="#f0fdf4" stroke="#16a34a"/><text x="90" y="182" fill="#14532d">Pila sistema i</text><text x="90" y="205" fill="#334155" font-weight="600">registros salvados</text><text x="90" y="232" fill="#be185d">dirección de retorno</text>
+                <rect x="240" y="165" width="140" height="80" rx="6" fill="#fffbeb" stroke="#d97706"/><text x="310" y="182" fill="#78350f">Pila sistema j</text><text x="310" y="205" fill="#334155" font-weight="600">registros salvados</text><text x="310" y="232" fill="#be185d">dirección de retorno</text>
+                <rect x="270" y="262" width="80" height="28" rx="14" fill="#f97316"/><text x="310" y="280" fill="#fff">Return (IRET)</text>
+              </g>
+              <g stroke="#475569" stroke-width="1.6" fill="none">
+                <path d="M161,40 V60 H70 V78" marker-end="url(#ta)"/><path d="M239,40 V60 H330 V78" marker-end="url(#ta)"/>
+                <line x1="70" y1="120" x2="70" y2="163" marker-end="url(#ta)"/><line x1="330" y1="120" x2="330" y2="163" marker-end="url(#ta)"/>
+                <line x1="200" y1="136" x2="240" y2="136" marker-end="url(#ta)"/>
+                <line x1="310" y1="245" x2="310" y2="260" stroke="#f97316" marker-end="url(#ta)"/>
+              </g>
+              <line x1="160" y1="205" x2="238" y2="205" stroke="#2563eb" stroke-width="3" marker-end="url(#tb)"/>
+              <text x="200" y="198" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2563eb">switch_to</text>
+            </svg>
+          </div>
+          <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+            <p>El <strong>TSS</strong> (Task State Segment) indica dónde está la <strong>pila sistema</strong> de cada tarea (SS:ESP). Ahí <code>SAVE_ALL</code> dejó los registros y la dirección de retorno.</p>
+            <p><code>switch_to</code> cambia de la pila sistema de <em>i</em> a la de <em>j</em>. Cuando el kernel haga <code>IRET</code>, sacará la dirección de retorno de la pila de <strong>j</strong>: vuelve a modo usuario dentro del proceso j, en el punto donde j había sido interrumpido.</p>
+            <p><code>cr3</code> apunta a la <strong>tabla de páginas</strong> del proceso (<code>task[j]→mm_struct</code>). Cambiarlo hace que las mismas direcciones virtuales apunten a otras páginas físicas: cada proceso ve su propio espacio de memoria.</p>
+            <div class="box key"><h5>Dato fino</h5>Linux moderno no usa la conmutación de tareas por hardware de Intel: tiene un TSS por CPU y hace el cambio en software (actualiza ESP0 del TSS, la pila y <code>cr3</code>). El dibujo muestra la idea del apunte.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">4.2</span> <code class="text-[1.1rem]">__schedule()</code> en Linux, comentado</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+<div class="codebox"><span class="ct">static void</span> __sched notrace <span class="cs">__schedule</span>(<span class="ct">bool</span> preempt) {
+    <span class="ct">struct</span> task_struct *prev, *next;
+    ...
+    cpu  = smp_processor_id();   <span class="cc">// ¿en qué CPU estoy?</span>
+    rq   = cpu_rq(cpu);          <span class="cc">// run queue de esa CPU</span>
+    prev = rq-&gt;curr;             <span class="cc">// el que estaba corriendo</span>
+    ...
+    next = <span class="cs">pick_next_task</span>(rq, prev, &amp;rf);
+    ...
+    <span class="ck">if</span> (likely(prev != next)) {
+        rq = <span class="cs">context_switch</span>(rq, prev, next, &amp;rf);
+    } <span class="ck">else</span> {
+        <span class="cc">// el mismo proceso sigue: no hay conmutación</span>
+        rq_unlock_irq(rq, &amp;rf);
+    }
+}</div>
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <p>Hay una <strong>run queue por CPU</strong>: cada procesador elige entre sus propios procesos READY.</p>
+            <p><code>pick_next_task()</code> aplica la política de scheduling (siguiente ayudantía).</p>
+            <p>Si el elegido es el mismo que ya corría, <strong>no se conmuta</strong>: solo se libera el lock y se vuelve.</p>
+            <p><code>context_switch()</code> cambia el espacio de memoria (<code>cr3</code>) y llama a <code>switch_to()</code>, la parte <strong>dependiente de la arquitectura</strong> (x86, ARM, MIPS…) que cambia pila y registros.</p>
+            <div class="box def"><h5>Contadores</h5>Si <code>prev</code> se bloqueó, se incrementa su <code>nvcsw</code> (voluntaria); si le quitaron la CPU por quantum o requisición, su <code>nivcsw</code>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 5 MODOS Y TRAPS ═══════════ -->
+  <section id="s-modos" class="mb-20">
+    <p class="kicker mb-1">Sección 5</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">Control: modos de ejecución y TRAPs</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">5.1</span> Modo SYSTEM y modo USER</h3>
+        <p class="text-sm text-slate-700 leading-relaxed mb-5">Los procesadores modernos (desde el i386) tienen dos modos. Lo que cambia es el <strong>privilegio del procesador</strong>, no el proceso: un mismo proceso corre en modo USER y pasa a modo SYSTEM durante una syscall.</p>
+        <div class="tbl-wrap mb-5">
+          <table class="tbl">
+            <thead><tr><th>Puede…</th><th class="text-center">SYSTEM (kernel)</th><th class="text-center">USER</th></tr></thead>
+            <tbody>
+              <tr><td>Manipular tablas de gestión de memoria (page tables)</td><td class="text-center text-green-700 font-bold">Sí</td><td class="text-center text-rose-600 font-bold">No</td></tr>
+              <tr><td>Modificar registros de gestión del procesador (timers…)</td><td class="text-center text-green-700 font-bold">Sí</td><td class="text-center text-rose-600 font-bold">No</td></tr>
+              <tr><td>Modificar tablas de interrupciones</td><td class="text-center text-green-700 font-bold">Sí</td><td class="text-center text-rose-600 font-bold">No</td></tr>
+              <tr><td>Ver direcciones <strong>reales</strong> de memoria</td><td class="text-center text-green-700 font-bold">Sí</td><td class="text-center text-rose-600 font-bold">No, solo virtuales</td></tr>
+              <tr><td>Instrucciones privilegiadas</td><td class="text-center text-green-700 font-bold">Todas</td><td class="text-center text-rose-600 font-bold">Ninguna (intentarlo → TRAP)</td></tr>
+              <tr><td>¿Quién corre así?</td><td class="text-center">El sistema operativo</td><td class="text-center">Los procesos, salvo durante una syscall</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="box warn"><h5>Ojo con los nombres</h5>El apunte llama al modo sistema «REAL MODE» y al de usuario «Protected mode». En la documentación de Intel, <em>real mode</em> y <em>protected mode</em> son otra cosa: el modo de 16 bits del arranque y el modo con protección de memoria. Lo que describe el apunte corresponde a <strong>ring 0</strong> (kernel) y <strong>ring 3</strong> (usuario), ambos dentro de protected mode. En el certamen usa los nombres del curso, pero no te confundas si lees documentación de Intel.</div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">5.3</span> Transiciones entre modos</h3>
+        <div class="grid md:grid-cols-2 gap-6 items-center">
+          <div class="diagram">
+            <svg viewBox="0 0 420 380" width="100%" style="max-width:420px;font-family:Montserrat,sans-serif">
+              <defs>
+                <marker id="ma" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f97316"/></marker>
+                <marker id="mb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#1e3a8a"/></marker>
+                <radialGradient id="gs"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#f97316"/></radialGradient>
+                <radialGradient id="gu"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#bfdbfe"/></radialGradient>
+              </defs>
+              <ellipse cx="210" cy="110" rx="85" ry="42" fill="url(#gs)" stroke="#ea580c" stroke-width="1.5"/>
+              <text x="210" y="115" text-anchor="middle" font-size="13" font-weight="800" fill="#431407">SYSTEM MODE</text>
+              <ellipse cx="210" cy="285" rx="80" ry="38" fill="url(#gu)" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="210" y="290" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">USER MODE</text>
+              <g fill="none" stroke-width="2.2">
+                <path d="M195,68 C170,25 250,25 225,68" stroke="#f97316" marker-end="url(#ma)"/>
+                <path d="M127,100 C85,75 85,140 127,122" stroke="#f97316" marker-end="url(#ma)"/>
+                <path d="M293,100 C335,75 335,140 293,122" stroke="#f97316" marker-end="url(#ma)"/>
+                <path d="M195,323 C170,370 250,370 225,323" stroke="#1e3a8a" marker-end="url(#mb)"/>
+                <path d="M150,262 C110,220 120,175 145,147" stroke="#1e3a8a" marker-end="url(#mb)"/>
+                <path d="M270,262 C310,220 300,175 275,147" stroke="#1e3a8a" marker-end="url(#mb)"/>
+                <path d="M200,152 C180,190 185,220 198,245" stroke="#f97316" marker-end="url(#ma)"/>
+              </g>
+              <g font-size="9.5" font-weight="700" text-anchor="middle">
+                <text x="210" y="18" fill="#9a3412">Todas las instrucciones</text>
+                <text x="55" y="100" fill="#9a3412">TRAPs</text><text x="55" y="112" fill="#9a3412" font-weight="600">(muy raros en</text><text x="55" y="123" fill="#9a3412" font-weight="600">modo sistema)</text>
+                <text x="365" y="100" fill="#9a3412">Interrupciones</text><text x="365" y="112" fill="#9a3412" font-weight="600">(enmascarables</text><text x="365" y="123" fill="#9a3412" font-weight="600">en modo sistema)</text>
+                <text x="80" y="205" fill="#1e3a8a">TRAPs</text><text x="80" y="217" fill="#1e3a8a" font-weight="600">(sincrónicos)</text>
+                <text x="345" y="205" fill="#1e3a8a">Interrupciones</text><text x="345" y="217" fill="#1e3a8a" font-weight="600">(asincrónicas)</text>
+                <text x="225" y="195" fill="#9a3412" text-anchor="start">Creación</text><text x="225" y="207" fill="#9a3412" text-anchor="start">o retornos</text>
+                <text x="210" y="376" fill="#1e3a8a">Instrucciones no privilegiadas</text>
+              </g>
+            </svg>
+          </div>
+          <div class="space-y-4 text-sm">
+            <div class="bg-orange-50 border-l-4 border-orange-400 rounded-r-lg p-4"><p class="font-bold text-orange-800 mb-1">USER → SYSTEM</p><p class="text-slate-700 text-[13px]">Solo por <strong>TRAPs</strong> (sincrónicos: syscall o error de la instrucción) o por <strong>interrupciones</strong> (asincrónicas). Ambos entran por la <strong>misma tabla de interrupciones</strong>. Un proceso no puede «cambiarse» de modo por su cuenta.</p></div>
+            <div class="bg-sky-50 border-l-4 border-sky-400 rounded-r-lg p-4"><p class="font-bold text-sky-800 mb-1">SYSTEM → USER</p><p class="text-slate-700 text-[13px]">Solo por la <strong>creación</strong> de un proceso (arranca en modo usuario) o por el <strong>retorno</strong> de una interrupción o TRAP (<code>IRET</code>, <code>SYSEXIT</code>, <code>SYSRET</code>).</p></div>
+            <div class="bg-slate-50 border-l-4 border-slate-400 rounded-r-lg p-4"><p class="font-bold text-slate-800 mb-1">Bucles</p><p class="text-slate-700 text-[13px]">Representan ejecución normal sin cambio de modo. En modo sistema también pueden llegar interrupciones (anidadas, por eso se enmascaran) y, muy rara vez, TRAPs del propio kernel.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">5.3</span> TRAPs</h3>
+        <div class="box def mb-5"><h5>TRAP</h5>Evento <strong>sincrónico</strong> provocado por la ejecución de una instrucción. Dos orígenes: <strong>(1) errores</strong> (overflow, zero divide, violación de protección de memoria virtual, fallas de hardware) y <strong>(2) llamadas de sistema</strong> (todos los servicios que el SO ofrece a los procesos).</div>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-5">
+            <p class="font-bold text-rose-800 mb-2">TRAP por error</p>
+            <ol class="list-decimal list-inside text-[13px] text-slate-700 space-y-1">
+              <li>La instrucción genera una excepción.</li>
+              <li>Se ejecuta la rutina del sistema que corresponde, vía la <strong>tabla de interrupciones</strong>.</li>
+              <li>A veces se <strong>reejecuta la misma instrucción</strong> (memoria virtual: se trae la página y se reintenta).</li>
+              <li>Si no, el sistema <strong>termina el proceso</strong> (en Linux, con una señal: SIGSEGV, SIGFPE…).</li>
+            </ol>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5">
+            <p class="font-bold text-emerald-800 mb-2">TRAP por system call</p>
+            <ol class="list-decimal list-inside text-[13px] text-slate-700 space-y-1">
+              <li>El proceso pide un servicio a propósito.</li>
+              <li>El kernel lo atiende en modo SYSTEM.</li>
+              <li>Se vuelve al proceso en la <strong>instrucción siguiente</strong>, con el resultado en <code>%eax</code>/<code>%rax</code> (negativo = código de error).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SYSCALLS ═══════════ -->
+  <section id="s-syscall" class="mb-20">
+    <p class="kicker mb-1">Sección 5.4</p>
+    <h2 class="sec-title text-3xl font-bold mb-8">System calls</h2>
+    <div class="space-y-8">
+      <div class="card p-7">
+        <h3 class="card-h"><span class="num">5.4</span> Qué es y cómo se hace</h3>
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+            <div class="box def"><h5>System call</h5>Punto de entrada al SO para un proceso: pide un servicio que necesita instrucciones privilegiadas. Es una <strong>interrupción software</strong> que usa la <strong>misma tabla</strong> que las interrupciones de hardware.</div>
+            <p>El hardware detecta la llamada y el procesador pasa a modo SYSTEM hasta la instrucción de retorno.</p>
+            <p>En Linux cada syscall tiene un <strong>código de servicio</strong>, que va en un registro. Los <strong>argumentos</strong> van en registros si son pocos, o en la pila sistema del proceso.</p>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Instrucción según la arquitectura</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Arquitectura</th><th>Entrada</th><th>Retorno</th></tr></thead>
+                <tbody>
+                  <tr><td>IA-32, todas las de 32 bits</td><td class="mono font-bold">INT 0x80</td><td class="mono font-bold">IRET</td></tr>
+                  <tr><td>IA-32 (no todas) y x86-64 en modo 32 bits · Intel</td><td class="mono font-bold">SYSENTER</td><td class="mono font-bold">SYSEXIT</td></tr>
+                  <tr><td>x86-64, solo modo 64 bits · AMD/Intel</td><td class="mono font-bold">SYSCALL</td><td class="mono font-bold">SYSRET</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">El proceso no elige: llama a la función de la libc (el <strong>wrapper</strong>), que usa la instrucción adecuada. El apunte dice «IA-64» para el x86 de 64 bits; en rigor IA-64 es Itanium y lo correcto es x86-64 o AMD64.</p>
+          </div>
+        </div>
+
+        <p class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-2">Del C al kernel</p>
+        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-bold mb-2">
+          <span class="rounded-lg px-3 py-2 bg-sky-100 text-sky-900">write(1, "Hello…", 12)</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-sky-100 text-sky-900">wrapper libc: n° y args a registros</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-orange-200 text-orange-900">int 0x80 / syscall</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-amber-200 text-amber-900">modo SYSTEM, SAVE_ALL</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-amber-200 text-amber-900">sys_call_table[n]</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-amber-200 text-amber-900">resultado en eax/rax</span><span class="text-gold">→</span>
+          <span class="rounded-lg px-3 py-2 bg-emerald-200 text-emerald-900">IRET / SYSRET → modo USER</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PRÁCTICA ═══════════ -->
+  <section id="s-practica" class="mb-20">
+    <p class="kicker mb-1">Práctica</p>
+    <h2 class="sec-title text-3xl font-bold mb-4">Ejercitación</h2>
+    <div class="space-y-8">
+
+      <div class="card p-7">
+        <span class="tag bg-blue-50 text-navy border border-blue-200">Caso 1 · Traza de eventos</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-3">Dos procesos, un CPU</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Un CPU, sin swap. Al inicio <strong>P1</strong> está RUNNING en modo usuario y <strong>P2</strong> está READY. Ocurre, en orden:</p>
+        <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1 mb-4 pl-1">
+          <li>P1 llama a <code>read()</code> sobre un archivo en disco.</li>
+          <li>Interrupción de reloj; a P2 todavía le queda quantum.</li>
+          <li>El disco termina la lectura pedida por P1.</li>
+          <li>Interrupción de reloj; P2 agotó su quantum.</li>
+          <li>P1 ejecuta una división por cero.</li>
+        </ol>
+        <p class="text-sm text-slate-600 mb-5">Para cada evento indica: tipo de evento, cambio de modo, estado final de P1 y P2, si hay conmutación y qué contador (<code>nvcsw</code>/<code>nivcsw</code>) aumenta.</p>
+        <div class="tbl-wrap mb-3">
+          <table class="tbl text-xs">
+            <thead><tr><th>#</th><th>Tipo</th><th>Modo</th><th>P1</th><th>P2</th><th>¿Conmuta?</th><th>Explicación</th></tr></thead>
+            <tbody id="tr-body"><tr><td colspan="7" class="text-center text-slate-400 py-4">Pulsa «Siguiente evento» para ir revelando la solución.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="flex gap-2 no-print"><button class="btn" id="tr-next" onclick="trStep(1)">Siguiente evento</button><button class="btn sec" onclick="trStep(0)">Reiniciar</button></div>
+      </div>
+
+      <div class="card p-7">
+        <span class="tag bg-amber-50 text-amber-800 border border-amber-200">Caso 2 · Syscall equivocada</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-3">«Copié el Hello World de 32 bits en mi Linux de 64»</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Un alumno mezcla ambas versiones: usa los números de 64 bits pero la instrucción de 32 bits.</p>
+<div class="codebox mb-4"><span class="ck">movl</span> $1, <span class="cf">%eax</span>      <span class="cc"># "write" (número de 64 bits)</span>
+<span class="ck">movl</span> $1, <span class="cf">%ebx</span>
+<span class="ck">movl</span> $msg, <span class="cf">%ecx</span>
+<span class="ck">movl</span> $12, <span class="cf">%edx</span>
+<span class="ck">int</span> $0x80</div>
+        <p class="text-sm font-semibold text-slate-700 mb-4">¿Qué imprime el programa? ¿Por qué?</p>
+        <div class="flex justify-end border-t border-slate-100 pt-4 no-print"><button class="btn" data-reveal="sol2">Mostrar resolución</button></div>
+        <div id="sol2" class="reveal hidden mt-4 p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 space-y-2">
+          <p><strong>No imprime nada y el programa termina con código 1.</strong> <code>int $0x80</code> entra por la tabla de syscalls de <strong>32 bits</strong>, donde el número 1 es <code>_exit</code>, no <code>write</code>. El kernel lee <code>%ebx</code> = 1 como código de salida.</p>
+          <p>Lección: el código de servicio solo tiene sentido junto con la instrucción de entrada. Por eso nadie escribe esto a mano: la libc lo resuelve. (Además, con <code>int $0x80</code> solo se pasan 32 bits por registro: un puntero de 64 bits a la pila se truncaría).</p>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <span class="tag bg-rose-50 text-burg border border-rose-200">Caso 3 · Page fault</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-3">Dos accesos, dos destinos</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">Un proceso ejecuta <code>x = a[1000];</code> y la página de <code>a[1000]</code> está en swap. Más tarde ejecuta <code>*p = 5;</code> con <code>p = NULL</code>. Para cada instrucción: ¿qué tipo de evento ocurre?, ¿a qué instrucción se vuelve?, ¿cambia el estado del proceso?</p>
+        <div class="flex justify-end border-t border-slate-100 pt-4 no-print"><button class="btn" data-reveal="sol3">Mostrar resolución</button></div>
+        <div id="sol3" class="reveal hidden mt-4 p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 space-y-3">
+          <p><strong class="text-navy">a[1000] en swap:</strong> excepción sincrónica (TRAP por error, «falta de datos en memoria»). El kernel pide la página al disco, así que el proceso pasa a <strong>SLEEPING</strong> (y se elige otro). Cuando el disco interrumpe, vuelve a READY; al ser elegido, <strong>se reejecuta la misma instrucción</strong> y ahora funciona. Cuenta como <code>maj_flt</code>.</p>
+          <p><strong class="text-navy">*p con p = NULL:</strong> también es excepción sincrónica, pero el kernel no puede resolverla: la dirección 0 no pertenece al espacio de trabajo. <strong>Termina el proceso</strong> (SIGSEGV, «Segmentation fault») y pasa a TERMINATED; en Linux queda ZOMBIE hasta que el padre haga <code>wait()</code>.</p>
+          <p class="text-xs text-slate-500">Mismo mecanismo de entrada (tabla de interrupciones) y dos finales distintos: reintento o término.</p>
+        </div>
+      </div>
+
+      <div class="card p-7">
+        <span class="tag bg-slate-100 text-slate-700 border border-slate-200">Caso 4 · Masking</span>
+        <h3 class="text-xl font-bold text-slate-800 mt-3 mb-3">Interrupciones mientras se atiende otra</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-4">El kernel atiende una interrupción del disco (IRQ 14) y, siguiendo la rutina, enmascaró esa línea. Mientras tanto llegan: dos ticks del reloj (IRQ 0), con la línea del reloj sin enmascarar, y otra interrupción del disco. ¿Qué pasa con cada una?</p>
+        <div class="flex justify-end border-t border-slate-100 pt-4 no-print"><button class="btn" data-reveal="sol4">Mostrar resolución</button></div>
+        <div id="sol4" class="reveal hidden mt-4 p-5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 space-y-2">
+          <p><strong>Reloj:</strong> su línea no está enmascarada, así que se atiende de inmediato, <em>anidada</em> dentro de la rutina del disco (bucle «interrupciones» en modo sistema). Al terminar se vuelve a la rutina del disco.</p>
+          <p><strong>Disco:</strong> su línea está enmascarada → queda <strong>pendiente</strong>, no se pierde. Al hacer UNMASK al final de la rutina, el controlador la entrega y se atiende.</p>
+          <p class="text-xs text-slate-500">Matiz de hardware: el controlador clásico (PIC 8259) guarda un bit pendiente por línea, así que dos interrupciones iguales que llegan mientras está enmascarada se ven como una. El driver debe revisar el estado del dispositivo y no suponer «una interrupción = un evento». Pruébalo en el simulador de la sección 3.2.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CERTAMEN ═══════════ -->
+  <section id="s-certamen" class="mb-16">
+    <h2 class="sec-title text-3xl font-bold mb-8">Preguntas</h2>
+    <div class="grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-3"><h3 class="text-lg font-bold text-navy mb-4">Desarrollo</h3><div id="qa-list" class="space-y-3"></div></div>
+      <div class="lg:col-span-2">
+        <div class="card p-6 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between mb-3"><h3 class="text-lg font-bold text-navy">Quiz rápido</h3><span id="quiz-score" class="tag bg-slate-100 text-slate-700 border border-slate-200">0 / 0</span></div>
+          <div class="w-full h-1.5 bg-slate-100 rounded-full mb-4 overflow-hidden"><div id="quiz-bar" class="h-full transition-all" style="width:0%;background:linear-gradient(90deg,#002b5c,#8c1d40)"></div></div>
+          <div id="quiz-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <div class="card p-7">
+      <h3 class="text-lg font-bold text-navy mb-4">Tabla resumen: los tres caminos al kernel</h3>
+      <div class="tbl-wrap">
+        <table class="tbl" style="min-width:600px">
+          <thead><tr><th></th><th class="text-center">Interrupción HW</th><th class="text-center">TRAP por error</th><th class="text-center">TRAP por syscall</th></tr></thead>
+          <tbody>
+            <tr><td class="font-semibold">¿Quién la genera?</td><td class="text-center">Periférico o reloj</td><td class="text-center">El CPU al ejecutar la instrucción</td><td class="text-center">El proceso, a propósito</td></tr>
+            <tr><td class="font-semibold">Sincronía</td><td class="text-center">Asincrónica</td><td class="text-center">Sincrónica</td><td class="text-center">Sincrónica</td></tr>
+            <tr><td class="font-semibold">¿Esperada por el SO?</td><td class="text-center text-green-700 font-bold">Sí</td><td class="text-center text-rose-600 font-bold">No</td><td class="text-center text-green-700 font-bold">Sí</td></tr>
+            <tr><td class="font-semibold">¿Enmascarable?</td><td class="text-center">Sí</td><td class="text-center">No</td><td class="text-center">No</td></tr>
+            <tr><td class="font-semibold">Retorna a…</td><td class="text-center">La instrucción interrumpida (o a otro proceso si hubo conmutación)</td><td class="text-center">La misma instrucción, o el proceso termina</td><td class="text-center">La instrucción siguiente al trap</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="box def mt-4"><h5>Lo que las une</h5>Las tres entran por la <strong>misma tabla de interrupciones</strong>, pasan el CPU a modo SYSTEM, salvan el contexto en la pila sistema y salen con una instrucción de retorno. Cambia quién dispara el evento y qué hace el kernel adentro.</div>
+    </div>
+  </section>
 </main>
 
-<footer style="background:linear-gradient(120deg,#0f1f33 0%,#002b5c 55%,#8c1d40 100%);color:#e2e8f0;border-top:2px solid rgba(201,163,74,0.6);">
-    <div class="container mx-auto px-6 py-6 text-center text-sm font-medium">
-        <p>&copy; 2026 Ayudantía USM — Sistemas Operativos · Repaso Certámenes 2 </p>
-    </div>
+<footer style="background:linear-gradient(120deg,#0f1f33 0%,#002b5c 55%,#8c1d40 100%);color:#e2e8f0;border-top:2px solid rgba(201,163,74,.6);">
+  <div class="mx-auto px-6 py-7 text-center">
+    <p class="text-sm font-medium">2026 · Ayudantía USM · Sistemas Operativos · Interfaces y Procesos</p>
+  </div>
 </footer>
 
 <script>
-    const TOTAL = 20;
-    const opened = new Set();
+const $ = id => document.getElementById(id);
+document.querySelectorAll('[data-reveal]').forEach(b => b.addEventListener('click', () => {
+  const el = $(b.dataset.reveal), show = el.classList.contains('hidden');
+  el.classList.toggle('hidden', !show); b.textContent = show ? 'Ocultar resolución' : 'Mostrar resolución'; b.classList.toggle('sec', show);
+  if (show) { el.classList.remove('animate-in'); void el.offsetWidth; el.classList.add('animate-in'); }
+}));
 
-    function toggleQ(id, btn) {
-        const el = document.getElementById(id);
-        const icon = btn.querySelector('svg.accordion-icon');
-        const isHidden = el.classList.contains('hidden');
+/* ════════ Diagrama de estados ════════ */
+const ST = {
+  NE:   { x: 330, y: 32,  t: ['NO EXISTE'],             c: ['#fee2e2', '#ef4444', '#7f1d1d'] },
+  CR:   { x: 330, y: 112, t: ['CREATED'],               c: ['#ccfbf1', '#14b8a6', '#134e4a'] },
+  RNIM: { x: 95,  y: 212, t: ['READY', 'NOT IN MEMORY'], c: ['#ffedd5', '#f97316', '#7c2d12'] },
+  RIM:  { x: 330, y: 212, t: ['READY', 'IN MEMORY'],    c: ['#fef9c3', '#eab308', '#713f12'] },
+  RUN:  { x: 600, y: 212, t: ['RUNNING'],               c: ['#dbeafe', '#3b82f6', '#1e3a8a'] },
+  SNIM: { x: 95,  y: 340, t: ['SLEEPING', 'NOT IN MEMORY'], c: ['#dcfce7', '#22c55e', '#14532d'] },
+  SIM:  { x: 330, y: 340, t: ['SLEEPING', 'IN MEMORY'], c: ['#dcfce7', '#22c55e', '#14532d'] },
+  TERM: { x: 600, y: 32,  t: ['TERMINATED'],            c: ['#fecdd3', '#f43f5e', '#881337'] },
+};
+const TR = [
+  { id: 'create',   f: 'NE',   to: 'CR',   lab: 'Create process',          p: 'M330,52 V88',               lx: 338, ly: 74, a: 'start' },
+  { id: 'enough',   f: 'CR',   to: 'RIM',  lab: 'Enough memory',           p: 'M330,135 V188',             lx: 338, ly: 165, a: 'start' },
+  { id: 'notenough',f: 'CR',   to: 'RNIM', lab: 'Not enough memory',       p: 'M255,112 H95 V188',         lx: 175, ly: 105, a: 'middle' },
+  { id: 'swapin',   f: 'RNIM', to: 'RIM',  lab: 'Swap in',                 p: 'M170,203 H253',             lx: 211, ly: 197, a: 'middle' },
+  { id: 'swapoutR', f: 'RIM',  to: 'RNIM', lab: 'Swap out',                p: 'M255,222 H172',             lx: 211, ly: 236, a: 'middle' },
+  { id: 'elected',  f: 'RIM',  to: 'RUN',  lab: 'Elected (scheduler)',     p: 'M405,203 H523',             lx: 465, ly: 197, a: 'middle' },
+  { id: 'quantum',  f: 'RUN',  to: 'RIM',  lab: 'Quantum end / requisición', p: 'M525,222 H407',           lx: 465, ly: 236, a: 'middle' },
+  { id: 'wait',     f: 'RUN',  to: 'SIM',  lab: 'E/S, synchro, timer',     p: 'M600,236 V340 H407',        lx: 500, ly: 333, a: 'middle' },
+  { id: 'endio',    f: 'SIM',  to: 'RIM',  lab: 'Fin E/S, synchro, timer', p: 'M330,316 V238',             lx: 338, ly: 280, a: 'start' },
+  { id: 'swapoutS', f: 'SIM',  to: 'SNIM', lab: 'Swap out',                p: 'M255,340 H172',             lx: 211, ly: 333, a: 'middle' },
+  { id: 'endio2',   f: 'SNIM', to: 'RNIM', lab: 'Fin E/S, synchro, timer', p: 'M95,316 V238',              lx: 103, ly: 280, a: 'start' },
+  { id: 'exit',     f: 'RUN',  to: 'TERM', lab: 'Termina o falla',         p: 'M600,188 V56',              lx: 608, ly: 125, a: 'start' },
+];
+const TR_EXPL = {
+  create: 'fork()/exec: el sistema crea el descriptor y le asigna un PID.',
+  enough: 'Hay memoria para su espacio de trabajo: queda candidato al scheduler.',
+  notenough: 'No hay memoria: queda listo pero fuera de memoria hasta un swap in.',
+  swapin: 'El sistema trae su espacio de trabajo a memoria (mediano plazo).',
+  swapoutR: 'Falta memoria: el sistema saca a disco un proceso READY.',
+  elected: 'El scheduler lo elige: se restaura su contexto y corre.',
+  quantum: 'Se le acabó el quantum o lo desalojaron: conmutación involuntaria (nivcsw++).',
+  wait: 'Pide E/S, espera un timer o una sincronización: conmutación voluntaria (nvcsw++).',
+  endio: 'La interrupción de fin de E/S lo despierta. Vuelve a READY, no a RUNNING.',
+  swapoutS: 'Está dormido y falta memoria: buen candidato para mandar a disco.',
+  endio2: 'Terminó su espera, pero sigue fuera de memoria: READY NOT IN MEMORY.',
+  exit: 'exit() o falla (excepción que el kernel no puede resolver).',
+};
+let stCur = 'NE', stLast = null;
+function stRender() {
+  let s = '<defs><marker id="sa" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker><marker id="sb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#c9a34a"/></marker><marker id="sc" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#002b5c"/></marker></defs>';
+  TR.forEach(t => {
+    const avail = t.f === stCur, last = stLast === t.id;
+    const col = last ? '#c9a34a' : avail ? '#002b5c' : '#cbd5e1';
+    s += `<path d="${t.p}" fill="none" stroke="${col}" stroke-width="${last ? 3.5 : avail ? 2.4 : 1.6}" marker-end="url(#${last ? 'sb' : avail ? 'sc' : 'sa'})" ${avail ? `style="cursor:pointer" onclick="stFire('${t.id}')"` : ''}/>`;
+    s += `<text x="${t.lx}" y="${t.ly}" text-anchor="${t.a}" font-size="9.5" font-weight="${avail || last ? 700 : 600}" fill="${last ? '#92400e' : avail ? '#002b5c' : '#94a3b8'}" ${avail ? `style="cursor:pointer" onclick="stFire('${t.id}')"` : ''}>${t.lab}</text>`;
+  });
+  Object.entries(ST).forEach(([k, n]) => {
+    const cur = k === stCur, w = 150, h = 46;
+    s += `<g><rect x="${n.x - w / 2}" y="${n.y - h / 2}" width="${w}" height="${h}" rx="10" fill="${n.c[0]}" stroke="${cur ? '#002b5c' : n.c[1]}" stroke-width="${cur ? 4 : 1.5}" ${cur ? 'filter="drop-shadow(0 3px 6px rgba(0,43,92,.35))"' : ''}/>`;
+    n.t.forEach((line, i) => s += `<text x="${n.x}" y="${n.y + (n.t.length === 1 ? 4 : i === 0 ? -3 : 11)}" text-anchor="middle" font-size="${i ? 9.5 : 11.5}" font-weight="800" fill="${n.c[2]}">${line}</text>`);
+    s += '</g>';
+  });
+  $('st-svg').innerHTML = s;
+  $('st-cur').textContent = ST[stCur].t.join(' ');
+  const evs = TR.filter(t => t.f === stCur);
+  $('st-events').innerHTML = evs.length ? evs.map(t => `<button class="ev-btn" onclick="stFire('${t.id}')">${t.lab}</button>`).join('') : '<span class="text-sm text-slate-500">Estado final. Reinicia para crear otro proceso.</span>';
+}
+function stFire(id) {
+  const t = TR.find(x => x.id === id); if (!t || t.f !== stCur) return;
+  stCur = t.to; stLast = id;
+  $('st-log').innerHTML += `<div class="animate-in"><span class="s">${t.lab}</span> → <span class="u">${ST[t.to].t.join(' ')}</span><br><span class="d">${TR_EXPL[id]}</span></div>`;
+  $('st-log').scrollTop = 1e6; stRender();
+}
+function stReset() { stCur = 'NE'; stLast = null; $('st-log').innerHTML = '<span class="d">El proceso aún no existe. Pulsa «Create process» o haz clic en una flecha.</span>'; stRender(); }
+stReset();
 
-        if (isHidden) {
-            el.classList.remove('hidden');
-            btn.classList.add('bg-slate-100');
-            if (icon) icon.style.transform = 'rotate(180deg)';
-            if (!opened.has(id)) {
-                opened.add(id);
-                updateProgress();
-            }
-        } else {
-            el.classList.add('hidden');
-            btn.classList.remove('bg-slate-100');
-            if (icon) icon.style.transform = 'rotate(0deg)';
-        }
-    }
+/* ════════ Clasificador ════════ */
+const CATS = ['Interrupción', 'Exc. asincrónica', 'Exc. sincrónica / TRAP error', 'TRAP syscall'];
+const CLS = [
+  ['Tick del reloj (timer)', 0, 'Evento esperado, periódico: base del tiempo compartido.'],
+  ['El disco terminó de leer un bloque', 0, 'Fin de E/S: el evento más clásico de interrupción.'],
+  ['Se presiona una tecla', 0, 'El controlador USB avisa que hay un dato listo.'],
+  ['int x = 5 / 0;', 2, 'Zero divide: la causa la instrucción en curso.'],
+  ['Acceso a un puntero NULL', 2, 'Violación de protección (segmentation violation) por la instrucción.'],
+  ['Acceso a una página que está en swap', 2, 'Falta de datos en memoria: TRAP por error que se resuelve y se reintenta.'],
+  ['Lectura de un sector dañado del disco', 1, 'Error de periférico: no lo causa la instrucción que está corriendo.'],
+  ['Falla de una placa de memoria RAM', 1, 'Falla de hardware, llega en cualquier momento.'],
+  ['Corte de alimentación eléctrica', 1, 'Asincrónica por excelencia.'],
+  ['printf("hola") termina llamando a write()', 3, 'El proceso pide un servicio a propósito.'],
+  ['Un proceso de usuario ejecuta una instrucción privilegiada', 2, 'Violación de protección: TRAP y normalmente el kernel termina el proceso.'],
+  ['getpid()', 3, 'Syscall: el PID está en el task_struct, solo el kernel lo lee.'],
+];
+let clsOk = 0, clsDone = 0;
+function clsInit() {
+  clsOk = 0; clsDone = 0; $('cls-score').textContent = '0 / 0';
+  $('cls-list').innerHTML = CLS.map(([l], i) => `<div class="cls-item" id="cls${i}"><span class="lbl">${l}</span><span class="flex flex-wrap gap-1">${CATS.map((c, k) => `<button class="cls-opt" onclick="clsPick(${i},${k})">${c}</button>`).join('')}</span><span class="w-full text-xs hidden" id="clsf${i}"></span></div>`).join('');
+}
+function clsPick(i, k) {
+  const [, a, e] = CLS[i], row = $('cls' + i), ok = a === k;
+  row.querySelectorAll('.cls-opt').forEach((b, j) => { b.disabled = true; if (j === a) b.classList.add('right'); else if (j === k) b.classList.add('wrong'); });
+  clsDone++; if (ok) clsOk++;
+  const f = $('clsf' + i); f.classList.remove('hidden'); f.className = 'w-full text-xs ' + (ok ? 'text-green-700' : 'text-rose-700'); f.textContent = (ok ? '✓ ' : '✗ ') + e;
+  $('cls-score').textContent = `${clsOk} / ${clsDone}`;
+}
+clsInit();
 
-    function updateProgress() {
-        const count = opened.size;
-        const pct   = (count / TOTAL) * 100;
-        document.getElementById('progress-text').textContent = `${count} / ${TOTAL}`;
-        document.getElementById('progress-bar').style.width  = `${pct}%`;
-        document.getElementById('final-score').textContent   = `${count} / ${TOTAL}`;
-    }
+/* ════════ IRQ controller ════════ */
+const IRQ = [{ n: 0, name: 'Reloj (timer)' }, { n: 1, name: 'Teclado' }, { n: 14, name: 'Disco' }];
+let irqMask = {}, irqPend = {}, irqCollapsed = {};
+function irqLog(h) { const l = $('irq-log'); l.innerHTML += `<div class="animate-in">${h}</div>`; l.scrollTop = 1e6; }
+function irqRender() {
+  $('irq-lines').innerHTML = IRQ.map(q => `<div class="irq-line ${irqMask[q.n] ? 'bg-rose-50 border-rose-200' : ''}">
+    <span><span class="mono text-xs font-bold text-slate-500">IRQ ${q.n}</span> · <strong>${q.name}</strong>${irqPend[q.n] ? ` <span class="tag bg-amber-200 text-amber-900 ml-1">pendiente${irqCollapsed[q.n] ? ' ×' + (irqCollapsed[q.n] + 1) + '→1' : ''}</span>` : ''}</span>
+    <label class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input type="checkbox" ${irqMask[q.n] ? 'checked' : ''} onchange="irqToggle(${q.n},this.checked)"> MASK</label>
+    <button class="btn burg !py-1.5 !px-3 !text-xs" onclick="irqRaise(${q.n})">Generar</button></div>`).join('') +
+    `<div class="flex gap-2 pt-1"><button class="btn ghost !text-xs" onclick="IRQ.forEach(q=>irqToggle(q.n,true))">Enmascarar todo (cli)</button><button class="btn ghost !text-xs" onclick="IRQ.forEach(q=>irqToggle(q.n,false))">Desenmascarar todo (sti)</button></div>`;
+  const p = Object.keys(irqPend).filter(k => irqPend[k]).map(k => 'IRQ ' + k);
+  $('irq-pending').textContent = p.length ? p.join(', ') : 'ninguna';
+}
+function irqServe(n) {
+  const q = IRQ.find(x => x.n === n);
+  irqLog(`<span class="p">⚡ IRQ ${n} (${q.name})</span> <span class="d">→</span> <span class="s">modo SYSTEM</span>`);
+  irqLog(`<span class="d">   MASK IRQ ${n} · SAVE_ALL · </span><span class="s">ISR ${q.name.toLowerCase()}</span><span class="d"> · RESTORE · UNMASK · </span><span class="g">IRET → modo USER</span>`);
+}
+function irqRaise(n) {
+  const q = IRQ.find(x => x.n === n);
+  if (irqMask[n]) {
+    if (irqPend[n]) { irqCollapsed[n] = (irqCollapsed[n] || 0) + 1; irqLog(`<span class="p">⚡ IRQ ${n}</span> enmascarada y <span class="s">ya pendiente</span> <span class="d">(1 bit por línea: se fusiona)</span>`); }
+    else { irqPend[n] = true; irqLog(`<span class="p">⚡ IRQ ${n} (${q.name})</span> enmascarada → <span class="s">queda PENDIENTE</span>, no se pierde`); }
+  } else irqServe(n);
+  irqRender();
+}
+function irqToggle(n, on) {
+  if (!!irqMask[n] === on) return;
+  irqMask[n] = on;
+  irqLog(on ? `<span class="d">MASK IRQ ${n}</span>` : `<span class="g">UNMASK IRQ ${n}</span>`);
+  if (!on && irqPend[n]) { irqPend[n] = false; irqCollapsed[n] = 0; irqLog(`<span class="g">→ el controlador entrega la pendiente:</span>`); irqServe(n); }
+  irqRender();
+}
+function irqReset() { irqMask = {}; irqPend = {}; irqCollapsed = {}; $('irq-log').innerHTML = '<span class="u">Proceso de usuario ejecutándose en modo USER…</span>'; irqRender(); }
+irqReset();
+
+/* ════════ Flujo schedule() ════════ */
+const FN = {
+  clk:   { x: 70,  y: 25,  w: 90,  h: 26, t: 'clock_intr()', c: '#e2e8f0', shape: 'pill' },
+  oth:   { x: 235, y: 25,  w: 90,  h: 26, t: 'Other case', c: '#e2e8f0', shape: 'pill' },
+  io:    { x: 395, y: 25,  w: 90,  h: 26, t: 'Entra a E/S', c: '#e2e8f0', shape: 'pill' },
+  qe:    { x: 70,  y: 95,  w: 110, h: 40, t: '¿Quantum terminó?', c: '#bbf7d0', shape: 'dia' },
+  blk:   { x: 395, y: 95,  w: 110, h: 40, t: '¿Proceso bloqueado?', c: '#bbf7d0', shape: 'dia' },
+  sch:   { x: 235, y: 95,  w: 100, h: 30, t: 'schedule()', c: '#bae6fd' },
+  next:  { x: 235, y: 160, w: 100, h: 30, t: 'pick_next_task()', c: '#bae6fd' },
+  cs:    { x: 175, y: 225, w: 110, h: 30, t: 'context_switch()', c: '#bae6fd' },
+  sw:    { x: 330, y: 225, w: 90,  h: 30, t: 'switch_to()', c: '#bae6fd' },
+  ret:   { x: 395, y: 160, w: 80,  h: 28, t: 'Return', c: '#fed7aa', shape: 'pill' },
+  iret:  { x: 175, y: 295, w: 140, h: 30, t: 'INTR Return (IRET)', c: '#fed7aa', shape: 'pill' },
+};
+const FE = [
+  ['clk', 'qe', 'M70,38 V73'], ['oth', 'sch', 'M235,38 V78'], ['io', 'blk', 'M395,38 V73'],
+  ['qe', 'sch', 'M125,95 H183', 'sí'], ['blk', 'sch', 'M340,95 H287', 'sí'], ['blk', 'ret', 'M395,115 V144', 'no'],
+  ['qe', 'iret', 'M70,115 V295 H103', 'no'], ['sch', 'next', 'M235,110 V143'], ['next', 'cs', 'M215,175 V208'],
+  ['cs', 'sw', 'M230,220 H283'], ['sw', 'cs', 'M285,232 H232'], ['cs', 'iret', 'M175,240 V278'],
+];
+const FS = [
+  { b: 'Reloj, quantum NO terminó', n: ['clk', 'qe', 'iret'], e: [0, 6], m: 'El tick solo descuenta tiempo. El quantum sigue: <strong>IRET</strong> al mismo proceso, sin conmutar.' },
+  { b: 'Reloj, quantum terminó', n: ['clk', 'qe', 'sch', 'next', 'cs', 'sw', 'iret'], e: [0, 3, 7, 8, 9, 10, 11], m: 'Se llama a <code>schedule()</code>, que elige otro proceso. <code>context_switch()</code> y <code>switch_to()</code> cambian pila, registros y address space. El <strong>IRET</strong> vuelve a modo usuario en el <strong>nuevo</strong> proceso. Conmutación involuntaria.' },
+  { b: 'Entra a E/S y se bloquea', n: ['io', 'blk', 'sch', 'next', 'cs', 'sw', 'iret'], e: [2, 4, 7, 8, 9, 10, 11], m: 'El proceso queda SLEEPING: no puede seguir, hay que elegir otro. Conmutación voluntaria (nvcsw++).' },
+  { b: 'E/S que no bloquea', n: ['io', 'blk', 'ret'], e: [2, 5], m: 'Por ejemplo, el dato ya estaba en caché: el proceso no se bloquea y sigue.' },
+  { b: 'Other case', n: ['oth', 'sch', 'next', 'cs', 'sw', 'iret'], e: [1, 7, 8, 9, 10, 11], m: 'Cualquier otra razón para reevaluar (por ejemplo, despierta un proceso de mayor prioridad: requisición). Si <code>pick_next_task()</code> devuelve el mismo proceso, no se conmuta.' },
+];
+function flRender(si) {
+  const sc = si == null ? null : FS[si];
+  let s = '<defs><marker id="fa" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker><marker id="fb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8c1d40"/></marker></defs>';
+  FE.forEach((e, i) => {
+    const on = sc && sc.e.includes(i);
+    s += `<path class="fl-edge" d="${e[2]}" fill="none" stroke="${on ? '#8c1d40' : '#94a3b8'}" stroke-width="${on ? 3 : 1.6}" marker-end="url(#${on ? 'fb' : 'fa'})"/>`;
+  });
+  s += '<g font-size="9" font-weight="700" fill="#64748b"><text x="140" y="90">sí</text><text x="300" y="90">sí</text><text x="401" y="134">no</text><text x="76" y="200">no</text></g>';
+  Object.entries(FN).forEach(([k, n]) => {
+    const on = sc && sc.n.includes(k);
+    const fill = on ? '#c9a34a' : n.c, stroke = on ? '#8c1d40' : '#64748b';
+    if (n.shape === 'dia') s += `<polygon points="${n.x},${n.y - n.h / 2} ${n.x + n.w / 2},${n.y} ${n.x},${n.y + n.h / 2} ${n.x - n.w / 2},${n.y}" fill="${fill}" stroke="${stroke}" stroke-width="${on ? 2.5 : 1.2}"/>`;
+    else s += `<rect x="${n.x - n.w / 2}" y="${n.y - n.h / 2}" width="${n.w}" height="${n.h}" rx="${n.shape === 'pill' ? n.h / 2 : 6}" fill="${fill}" stroke="${stroke}" stroke-width="${on ? 2.5 : 1.2}"/>`;
+    s += `<text x="${n.x}" y="${n.y + 3.5}" text-anchor="middle" font-size="${n.shape === 'dia' ? 8.5 : 9.5}" font-weight="800" fill="#0f1f33" font-family="${/\(\)/.test(n.t) ? 'JetBrains Mono,monospace' : 'Montserrat,sans-serif'}">${n.t}</text>`;
+  });
+  s += '<text x="400" y="262" font-size="8.5" fill="#64748b">dependiente de</text><text x="400" y="273" font-size="8.5" fill="#64748b">la arquitectura</text>';
+  s += '<text x="250" y="315" font-size="8.5" fill="#64748b">nuevo contexto: pila, registros, address space</text>';
+  $('fl-svg').innerHTML = s;
+  if (sc) $('fl-msg').innerHTML = sc.m;
+  document.querySelectorAll('#fl-btns button').forEach((b, i) => b.classList.toggle('!bg-amber-100', i === si));
+}
+$('fl-btns').innerHTML = FS.map((f, i) => `<button class="ev-btn text-left" onclick="flRender(${i})">${f.b}</button>`).join('');
+flRender(null);
+
+/* ════════ Traza ════════ */
+const TRZ = [
+  ['1', 'TRAP (syscall read)', 'U → S', 'SLEEPING', 'RUNNING', 'Sí · P1 nvcsw++', 'P1 pide el bloque al disco y se bloquea. schedule() elige a P2; IRET vuelve a modo usuario, pero en P2.'],
+  ['2', 'Interrupción (reloj)', 'U → S → U', 'SLEEPING', 'RUNNING', 'No', 'Quantum no terminado: rama «no» del diagrama, IRET a P2 en la instrucción interrumpida.'],
+  ['3', 'Interrupción (disco)', 'U → S → U', 'READY', 'RUNNING', 'No', 'El handler del disco copia el dato y despierta a P1 (SLEEPING → READY). P1 no pasa directo a RUNNING; P2 sigue.'],
+  ['4', 'Interrupción (reloj)', 'U → S → U', 'RUNNING', 'READY', 'Sí · P2 nivcsw++', 'Quantum de P2 agotado: schedule() elige a P1. P1 sale de read() en la instrucción siguiente al trap, con el n° de bytes en eax/rax.'],
+  ['5', 'Excepción sincrónica (zero divide)', 'U → S → U', 'TERMINATED', 'RUNNING', 'Sí', 'El kernel no puede resolverla: envía SIGFPE y termina P1 (zombie hasta el wait() del padre). P2 vuelve a correr.'],
+];
+let trI = 0;
+function trStep(d) {
+  trI = d === 0 ? 0 : Math.min(trI + 1, TRZ.length);
+  $('tr-body').innerHTML = trI === 0 ? '<tr><td colspan="7" class="text-center text-slate-400 py-4">Pulsa «Siguiente evento» para ir revelando la solución.</td></tr>' :
+    TRZ.slice(0, trI).map((r, i) => `<tr class="${i === trI - 1 ? 'animate-in' : ''}">${r.map((c, j) => `<td class="${j === 0 ? 'font-bold' : ''} ${j === 3 || j === 4 ? 'mono font-semibold' : ''}">${c}</td>`).join('')}</tr>`).join('');
+  $('tr-next').disabled = trI >= TRZ.length;
+}
+
+/* ════════ Preguntas ════════ */
+const QA = [
+  ['Repaso', '¿Por qué el kernel interviene «excepcionalmente» si el hardware ya controla los periféricos y el tiempo?', 'El hardware hace la mecánica: ejecuta instrucciones, traduce direcciones (MMU), mueve datos, cuenta ticks y genera la señal de interrupción. Pero no decide nada: qué proceso corre, qué hacer ante un error, cómo repartir la memoria. El kernel interviene solo cuando el hardware lo llama (interrupción, excepción o syscall). Así la mayor parte del tiempo el CPU ejecuta código de usuario a velocidad completa.'],
+  ['Repaso', 'Da un ejemplo de gestión a corto, mediano y largo plazo.', '<strong>Corto:</strong> atender la interrupción de fin de E/S y despertar al proceso bloqueado (µs). <strong>Mediano:</strong> sacar a swap un proceso SLEEPING para liberar memoria para uno READY, o decidir el próximo proceso en el scheduler (ms). <strong>Largo:</strong> al hacer login, crear la shell con su PID, memoria y recursos.'],
+  ['Procesos', '¿Qué diferencia hay entre programa y proceso? ¿Qué contiene el espacio de trabajo?', 'El programa es el archivo ejecutable (estático); el proceso es una <em>ejecución</em> de ese programa, con su PID, memoria y estado. Tres ejecuciones = tres procesos. El espacio de trabajo contiene el código, la pila de ejecución, variables y constantes, y el PC indica la instrucción actual. La lista de archivos abiertos también es parte del proceso.'],
+  ['Procesos', '¿Por qué un proceso READY NOT IN MEMORY no puede ser elegido por el scheduler?', 'Porque el sistema solo puede darle el procesador a un proceso si su espacio de trabajo está en memoria (o al menos las partes útiles, con memoria virtual). Primero debe pasar por un swap in hacia READY IN MEMORY.'],
+  ['Procesos', '¿Qué guarda el descriptor de proceso y por qué es indispensable para conmutar?', 'Propietario, estado, espacio para salvar registros y PC, descripción de la memoria (segmentos/páginas) y recursos (archivos abiertos, E/S en curso). Sin él, al quitarle la CPU a un proceso no habría dónde guardar su contexto ni cómo restaurarlo. En Linux es <code>task_struct</code>; los registros quedan en la pila sistema apuntada por <code>stack</code>.'],
+  ['Interrupciones', '¿Por qué una excepción asincrónica no se puede asociar a «la instrucción que falló»?', 'Porque su causa es externa al flujo de instrucciones: un sector dañado o una placa de memoria que falla pueden avisar mientras el CPU ejecuta cualquier instrucción, que no tiene nada que ver. En una sincrónica (zero divide, page fault) el PC apunta exactamente a la instrucción culpable; por eso se puede reintentar o culpar al proceso.'],
+  ['Masking', '¿Por qué el SO necesita masking si las interrupciones ya pasan por una tabla y una rutina ordenada?', 'La tabla dice <em>a qué rutina</em> ir, no evita que llegue otra interrupción en medio. Si el kernel está modificando una estructura compartida (lista de READY, tablas de páginas) y otra rutina la usa a mitad del cambio, la encuentra inconsistente. Enmascarar vuelve atómico ese tramo. Y la interrupción no se pierde: queda pendiente.'],
+  ['Contexto', '¿Por qué Linux salva el contexto en la pila sistema y no en la pila de usuario?', 'La pila de usuario la controla el proceso: podría estar llena, apuntar a basura o ser maliciosa, y el proceso podría leer o modificar lo que el kernel guardó ahí. La pila sistema es memoria del kernel, una por proceso, a la que el código de usuario no tiene acceso. Además se usan <code>push</code> normales, más rápidos que las instrucciones especiales de contexto del procesador.'],
+  ['Contexto', '¿Qué representa <code>cr3</code> y qué pasaría si no se cambiara al conmutar?', '<code>cr3</code> apunta a la tabla de páginas del proceso (<code>mm_struct</code>). Si no se cambiara, el proceso j ejecutaría con el mapa de memoria de i: sus direcciones virtuales apuntarían a la memoria física de i. Leería y escribiría datos ajenos y se rompería el aislamiento. (Entre hilos del mismo proceso no hace falta cambiarlo: comparten <code>mm_struct</code>).'],
+  ['Contexto', '¿Cuáles son los caminos que llevan a <code>schedule()</code> y cuándo NO hay conmutación?', 'Llegan por <code>clock_intr()</code> con quantum terminado, por un proceso que entra a E/S y se bloquea, o por «otro caso» (requisición, despertar de un proceso más prioritario). No hay conmutación si el quantum no terminó, si la E/S no bloquea, o si <code>pick_next_task()</code> devuelve el mismo proceso (<code>prev == next</code>).'],
+  ['Modos', '¿Puede un proceso pasar a modo SYSTEM ejecutando una instrucción que «cambie el modo»?', 'No. Las únicas entradas son TRAPs (syscall o error) e interrupciones, y todas entran por la tabla de interrupciones que configuró el kernel, así que el kernel controla <em>dónde</em> se empieza a ejecutar en modo sistema. Si el proceso intenta una instrucción privilegiada, el hardware genera un TRAP de protección y normalmente el kernel lo termina.'],
+  ['TRAPs', 'Tras un TRAP por error y un TRAP por syscall, ¿a qué instrucción se vuelve?', 'TRAP por error: a la <strong>misma</strong> instrucción si el kernel resolvió el problema (page fault: trae la página y reintenta); si no, el proceso termina. TRAP por syscall: a la instrucción <strong>siguiente</strong>, con el resultado en <code>eax</code>/<code>rax</code>.'],
+  ['Syscalls', '¿Por qué una syscall es mucho más cara que una llamada a función normal?', 'Implica cambio de modo (TRAP), salvar el contexto en la pila sistema, buscar en la tabla de syscalls, validar los argumentos (punteros del usuario), restaurar y volver con IRET/SYSRET. Si el servicio bloquea, además hay conmutación de proceso. Por eso la libc agrupa trabajo: <code>printf</code> llena un buffer y llama a <code>write</code> una vez, no por cada carácter.'],
+];
+$('qa-list').innerHTML = QA.map(([c, q, a], i) => `<div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+  <button class="acc-btn" aria-expanded="false" aria-controls="qa${i}"><span><span class="tag bg-slate-100 text-slate-600 mb-1">${c}</span><span class="block font-bold text-sm text-navy">P${i + 1}. ${q}</span></span>
+  <svg class="acc-icon w-5 h-5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div id="qa${i}" class="acc-body reveal hidden">${a}</div></div>`).join('');
+document.querySelectorAll('.acc-btn').forEach(b => b.addEventListener('click', () => {
+  const el = $(b.getAttribute('aria-controls')), open = el.classList.contains('hidden');
+  el.classList.toggle('hidden', !open); b.setAttribute('aria-expanded', open);
+  if (open) { el.classList.remove('animate-in'); void el.offsetWidth; el.classList.add('animate-in'); }
+}));
+
+/* ════════ Quiz ════════ */
+const QUIZ = [
+  { q: 'Un proceso en SLEEPING IN MEMORY termina su E/S. ¿A qué estado pasa?', o: ['RUNNING', 'READY IN MEMORY', 'CREATED', 'READY NOT IN MEMORY'], a: 1, e: 'Vuelve a READY y espera al scheduler; nunca salta directo a RUNNING.' },
+  { q: '¿Cuál de estos eventos es una excepción asincrónica?', o: ['División por cero', 'Page fault', 'Falla de una placa de memoria', 'Llamada a write()'], a: 2, e: 'No la causa la instrucción en curso.' },
+  { q: 'Llega una interrupción por una línea enmascarada. ¿Qué pasa?', o: ['Se pierde', 'Se atiende igual', 'Queda pendiente hasta el unmask', 'Genera una excepción'], a: 2, e: 'El IRQ controller la guarda como pendiente.' },
+  { q: '¿Dónde salva Linux los registros del proceso interrumpido?', o: ['En la pila de usuario', 'En la pila sistema del proceso', 'En el TSS, con la instrucción de hardware', 'En disco'], a: 1, e: 'Con push normales (SAVE_ALL), más rápido que las instrucciones especiales.' },
+  { q: '¿Qué hace cr3 en x86?', o: ['Guarda el PC', 'Apunta a la tabla de páginas del proceso', 'Cuenta el quantum', 'Indica el modo de ejecución'], a: 1, e: 'Cambiarlo cambia el espacio de direcciones: task[j]→mm_struct.' },
+  { q: 'Un proceso pasa de SYSTEM a USER. ¿Por qué pudo ser?', o: ['Por un TRAP', 'Por una interrupción', 'Por un retorno (IRET/SYSRET) o la creación del proceso', 'Por ejecutar una instrucción no privilegiada'], a: 2, e: 'TRAPs e interrupciones van en sentido contrario: USER → SYSTEM.' },
+  { q: 'Tras un TRAP por syscall, ¿dónde continúa el proceso?', o: ['En la misma instrucción', 'En la instrucción siguiente al trap', 'En main()', 'Termina'], a: 1, e: 'Con el resultado en eax/rax.' },
+  { q: 'En x86-64 con la instrucción syscall, ¿qué número tiene write?', o: ['4', '1', '60', '0'], a: 1, e: 'write = 1 en 64 bits (4 en 32 bits). 60 es exit, 0 es read.' },
+  { q: 'En IA-32 con int 0x80, ¿en qué registro va el primer argumento?', o: ['%eax', '%ebx', '%edi', '%ecx'], a: 1, e: 'eax = número; ebx, ecx, edx = argumentos 1, 2, 3.' },
+  { q: 'Una interrupción de reloj llega y el quantum NO terminó. ¿Qué ocurre?', o: ['schedule() elige otro proceso', 'IRET al mismo proceso', 'El proceso pasa a SLEEPING', 'Se hace swap out'], a: 1, e: 'Rama «no» del diagrama: retorno sin conmutar.' },
+  { q: 'Un proceso que hace muchas lecturas de disco tendrá sobre todo…', o: ['nivcsw alto', 'nvcsw alto', 'utime alto', 'maj_flt = 0'], a: 1, e: 'Cada bloqueo por E/S es una conmutación voluntaria.' },
+  { q: 'En ps, un proceso en estado D está…', o: ['Muerto', 'En SLEEPING no interrumpible (E/S)', 'Detenido con Ctrl+Z', 'Ejecutándose'], a: 1, e: 'TASK_UNINTERRUPTIBLE: típicamente esperando al disco.' },
+];
+let qi = 0, qok = 0, qdone = 0;
+function quizRender() {
+  $('quiz-score').textContent = `${qok} / ${qdone}`; $('quiz-bar').style.width = (qdone / QUIZ.length * 100) + '%';
+  if (qi >= QUIZ.length) {
+    $('quiz-box').innerHTML = `<div class="text-center py-6"><p class="text-4xl font-bold text-navy mb-2" style="font-family:Sora">${qok}/${QUIZ.length}</p><p class="text-sm text-slate-600 mb-5">${qok >= 10 ? '¡Listo para el certamen!' : qok >= 7 ? 'Bien. Repasa las que fallaste.' : 'Vuelve a las secciones 2, 3 y 5.'}</p><button class="btn" onclick="qi=0;qok=0;qdone=0;quizRender()">Repetir</button></div>`;
+    return;
+  }
+  const it = QUIZ[qi];
+  $('quiz-box').innerHTML = `<p class="text-xs font-bold text-slate-400 mb-2">Pregunta ${qi + 1} de ${QUIZ.length}</p><p class="text-sm font-semibold text-slate-800 mb-4">${it.q}</p>
+    <div class="space-y-2" id="quiz-opts">${it.o.map((o, k) => `<button class="quiz-opt" data-k="${k}">${o}</button>`).join('')}</div>
+    <div id="quiz-fb" class="hidden mt-4 text-xs rounded-lg p-3"></div><div class="mt-4 flex justify-end"><button class="btn hidden" id="quiz-next">Siguiente →</button></div>`;
+  document.querySelectorAll('#quiz-opts .quiz-opt').forEach(b => b.onclick = () => {
+    const k = +b.dataset.k, ok = k === it.a;
+    document.querySelectorAll('#quiz-opts .quiz-opt').forEach((x, j) => { x.disabled = true; if (j === it.a) x.classList.add('right'); else if (j === k) x.classList.add('wrong'); });
+    qdone++; if (ok) qok++;
+    const fb = $('quiz-fb'); fb.className = 'mt-4 text-xs rounded-lg p-3 ' + (ok ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-rose-50 text-rose-800 border border-rose-200');
+    fb.innerHTML = (ok ? '<strong>Correcto.</strong> ' : '<strong>No.</strong> ') + it.e;
+    $('quiz-score').textContent = `${qok} / ${qdone}`; $('quiz-bar').style.width = (qdone / QUIZ.length * 100) + '%';
+    const nx = $('quiz-next'); nx.classList.remove('hidden'); nx.onclick = () => { qi++; quizRender(); };
+  });
+}
+quizRender();
+
+/* ════════ Navegación ════════ */
+$('hamburger').addEventListener('click', () => $('mobile-menu').classList.toggle('hidden'));
+document.querySelectorAll('#mobile-menu a').forEach(a => a.addEventListener('click', () => $('mobile-menu').classList.add('hidden')));
+window.addEventListener('scroll', () => {
+  $('back-top').classList.toggle('visible', window.scrollY > 400);
+  const h = document.documentElement; $('progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+}, { passive: true });
+const navLinks = document.querySelectorAll('header .nav-link');
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+['s-kernel', 's-procesos', 's-hw', 's-mask', 's-switch', 's-modos', 's-syscall', 's-practica', 's-certamen'].forEach(id => $(id) && obs.observe($(id)));
+window.addEventListener('beforeprint', () => { document.querySelectorAll('.reveal').forEach(e => e.classList.remove('hidden')); trStep(0); for (let i = 0; i < TRZ.length; i++) trStep(1); });
 </script>
 </body>
 </html>
